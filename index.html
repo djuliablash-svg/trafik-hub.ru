@@ -291,18 +291,18 @@
     /* Выпадающий список (аккордеон) внутри тарифа */
     details.tariff-details {
       margin-top: 14px;
-      background: rgba(15, 17, 21, 0.55);
-      border: 1px solid var(--border);
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid #323949;
       border-radius: 10px;
       overflow: hidden;
     }
     details.tariff-details summary {
       list-style: none;
       cursor: pointer;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 13px;
       font-weight: 600;
-      color: #e5e7eb;
+      color: #f3f4f6;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -313,7 +313,7 @@
       display: none;
     }
     details.tariff-details summary:hover {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
     }
     details.tariff-details summary .arrow {
       font-size: 12px;
@@ -324,7 +324,7 @@
       transform: rotate(180deg);
     }
     details.tariff-details ul {
-      padding: 10px 14px 14px 14px;
+      padding: 12px 14px 14px 14px;
       border-top: 1px solid var(--border);
       list-style: none;
       display: flex;
@@ -542,7 +542,7 @@
       </div>
     </section>
 
-    <!-- Блок партнёрских программ (показывается автоматически, когда в data.js появятся ссылки) -->
+    <!-- Блок партнёрских программ (показывается автоматически, когда в OFFERS появятся ссылки) -->
     <section id="offers" class="reveal" style="display: none;">
       <div class="container">
         <div class="section-head">
@@ -558,18 +558,18 @@
       <div class="container">
         <div class="section-head">
           <h2>Готовые программы и тарифы по трафику</h2>
-          <p>Раскрой список внутри любого тарифа, чтобы посмотреть полный состав уроков и инструментов. А если хочешь сначала ознакомиться изнутри — заходи в гостевые чаты.</p>
+          <p>Нажми «Что входит в тариф», чтобы раскрыть подробный состав каждого пакета, либо перейди в гостевой чат, чтобы заранее ознакомиться с информацией изнутри.</p>
         </div>
 
         <!-- Плашка со ссылками на чаты прогрева -->
         <div class="chats-banner">
           <div class="chats-banner-text">
             <h3>Хотите сначала посмотреть программу изнутри?</h3>
-            <p>Заходите в гостевые чаты — там подробно разобраны форматы, наполнение и ответы на вопросы.</p>
+            <p>Заходите в чаты ознакомления — там подробно разобраны форматы, наполнение тарифов и ответы на вопросы.</p>
           </div>
           <div class="chats-banner-actions">
-            <a id="ministryChatBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Чат «Министерство трафика»</a>
-            <a id="schoolChatBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Гостевой чат «Школы трафика»</a>
+            <a id="ministryChatBtn" href="https://t.me/+v1Ybh73UfBYxNWUy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Чат «Министерство трафика»</a>
+            <a id="schoolChatBtn" href="https://t.me/+foNc47D-B2g5Nzgy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Гостевой чат «Школы трафика»</a>
           </div>
         </div>
 
@@ -588,12 +588,12 @@
           <div class="step">
             <div class="step-num">1</div>
             <h4>Выбираешь тариф или программу</h4>
-            <p>Смотришь состав в раскрывающемся списке, при желании заглядываешь в гостевой чат и переходишь к оплате.</p>
+            <p>Раскрываешь состав тарифа, при желании заходишь в гостевой чат и нажимаешь кнопку оплаты.</p>
           </div>
           <div class="step">
             <div class="step-num">2</div>
             <h4>Оплачиваешь доступ</h4>
-            <p>После оплаты получаешь переход в закрытую группу выдачи по выбранному тарифу.</p>
+            <p>После оплаты переходишь в закрытую группу выдачи по выбранному направлению.</p>
           </div>
           <div class="step">
             <div class="step-num">3</div>
@@ -641,29 +641,22 @@
     <div class="container footer-inner">
       <div>© 2026 ПРОдвижение | Трафик | Доход</div>
       <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a id="vkFooterLink" href="#" target="_blank" rel="noopener">Группа ВКонтакте</a>
-        <a id="maxFooterLink" href="#" target="_blank" rel="noopener">Канал в MAX</a>
-        <a id="ministryFooterLink" href="#" target="_blank" rel="noopener">Чат Министерства</a>
-        <a id="schoolFooterLink" href="#" target="_blank" rel="noopener">Чат Школы трафика</a>
+        <a id="vkFooterLink" href="https://vk.ru/aktionnew" target="_blank" rel="noopener">Группа ВКонтакте</a>
+        <a id="maxFooterLink" href="https://max.ru/join/X5A_uQ3M6gy0vBSPxcuST047i4eWE60C4yHjFPznK3E" target="_blank" rel="noopener">Канал в MAX</a>
+        <a id="ministryFooterLink" href="https://t.me/+v1Ybh73UfBYxNWUy" target="_blank" rel="noopener">Чат Министерства</a>
+        <a id="schoolFooterLink" href="https://t.me/+foNc47D-B2g5Nzgy" target="_blank" rel="noopener">Чат Школы трафика</a>
         <button type="button" class="link-btn" id="openPrivacyBtn">Политика конфиденциальности</button>
       </div>
     </div>
   </footer>
 
-  <script src="data.js"></script>
   <script>
-    // Заполнение шапки, чатов и футера из data.js
-    document.getElementById("brandName").textContent = SITE_CONFIG.brandName;
-    document.getElementById("heroTitle").textContent = SITE_CONFIG.heroTitle;
-    document.getElementById("heroSubtitle").textContent = SITE_CONFIG.heroSubtitle;
-    document.getElementById("ministryChatBtn").href = SITE_CONFIG.ministryChatLink;
-    document.getElementById("schoolChatBtn").href = SITE_CONFIG.schoolChatLink;
-    document.getElementById("vkFooterLink").href = SITE_CONFIG.vkLink;
-    document.getElementById("maxFooterLink").href = SITE_CONFIG.maxLink;
-    document.getElementById("ministryFooterLink").href = SITE_CONFIG.ministryChatLink;
-    document.getElementById("schoolFooterLink").href = SITE_CONFIG.schoolChatLink;
-
-    // Рендер карточек партнёрских программ (если они добавлены в data.js)
-    const offersSection = document.getElementById("offers");
-    const offersGrid = document.getElementById("offersGrid");
-    if (Array.isArray(OFFERS) && OFFERS.length
+    const SITE_CONFIG = {
+      brandName: "ПРОдвижение | Трафик | Доход",
+      heroTitle: "Практический трафик, нейросети и понятные системы заработка онлайн",
+      heroSubtitle: "Собрала проверенные материалы, обучающие блоки и рабочие программы в одном месте — чтобы не тратить месяцы на хаотичные тесты и выбрать формат под свою задачу.",
+      vkLink: "https://vk.ru/aktionnew",
+      maxLink: "https://max.ru/join/X5A_uQ3M6gy0vBSPxcuST047i4eWE60C4yHjFPznK3E",
+      ministryChatLink: "https://t.me/+v1Ybh73UfBYxNWUy",
+      schoolChatLink: "https://t.me/+foNc47D-B2g5Nzgy",
+      privacyText: "На сайте не используются сторонние формы сбора данных без вашего согласия. Переходя по ссылкам на партнёрские программы, формы оплаты или внешние площадки (ВКонтакте, MAX, Telegram), вы переходите на соответствующие ресурсы, где действуют их собственные правила 
