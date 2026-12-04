@@ -44,12 +44,12 @@
       padding: 0 16px;
     }
 
-    /* Навигация: удобные кнопки-таблетки в 2 ряда на мобильном */
+    /* Шапка: на мобильном заголовок сверху, а вкладки меню строго под ним */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 10, 15, 0.92);
+      background: rgba(9, 10, 15, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -60,7 +60,7 @@
       gap: 10px;
       padding: 12px 0;
     }
-    @media (min-width: 780px) {
+    @media (min-width: 820px) {
       .nav {
         flex-direction: row;
         align-items: center;
@@ -96,7 +96,7 @@
       gap: 6px;
       width: 100%;
     }
-    @media (min-width: 780px) {
+    @media (min-width: 820px) {
       .nav-links {
         display: flex;
         width: auto;
@@ -113,11 +113,17 @@
       border-radius: 10px;
       color: #e2e8f0;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 8px 10px;
+      padding: 8px 6px;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
       -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 820px) {
+      .nav-links a {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
     }
     .nav-links a:hover, .nav-links a:active {
       background: rgba(239, 68, 68, 0.16);
@@ -125,10 +131,58 @@
       color: #fff;
     }
 
+    /* Мерцающая плавающая кнопка-стрелка справа */
+    .scroll-hint-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 22px;
+      z-index: 60;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: blinkArrow 1.8s infinite;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .scroll-hint-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+    }
+    .scroll-hint-btn svg {
+      animation: bounceDown 1.4s ease-in-out infinite;
+    }
+    @keyframes blinkArrow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+        filter: brightness(1.25);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        filter: brightness(1);
+      }
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(3px); }
+    }
+
     /* Первый экран */
     .hero {
       position: relative;
-      padding: 32px 0 40px;
+      padding: 30px 0 40px;
       border-bottom: 1px solid var(--border);
     }
     .hero-grid {
@@ -324,7 +378,7 @@
       line-height: 1.4;
     }
 
-    /* Секции (видимы сразу без блокировки невидимостью) */
+    /* Секции */
     section {
       padding: 48px 0;
       border-bottom: 1px solid var(--border);
@@ -343,41 +397,6 @@
       color: var(--muted);
       font-size: 15px;
       max-width: 720px;
-    }
-
-    /* Плашка гостевых чатов */
-    .chats-banner {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(20, 23, 32, 0.95) 100%);
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .chats-banner h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .chats-banner p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .chats-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-    @media (min-width: 680px) {
-      .chats-actions { width: auto; }
-    }
-    @media (max-width: 520px) {
-      .chats-actions .btn { width: 100%; }
     }
 
     /* Карточки */
@@ -647,12 +666,19 @@
     <div class="container nav">
       <div class="brand"><span class="brand-dot"></span>ПРОдвижение | Трафик | Доход</div>
       <nav class="nav-links">
-        <a href="#products">Тарифы</a>
-        <a href="#how">Доступ</a>
+        <a href="#products">Программы и тарифы</a>
+        <a href="#how">Как получить доступ</a>
         <a href="#articles">Статьи</a>
       </nav>
     </div>
   </header>
+
+  <!-- Мерцающая кнопка справа со стрелкой вниз -->
+  <button type="button" class="scroll-hint-btn" id="scrollHintBtn" aria-label="Листать вниз" title="Листать вниз">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
 
   <main>
     <!-- Главный экран -->
@@ -732,23 +758,12 @@
       </div>
     </section>
 
-    <!-- Блок тарифов и гостевых чатов -->
+    <!-- Блок тарифов -->
     <section id="products">
       <div class="container">
         <div class="section-head">
           <h2>Готовые программы и тарифы по трафику</h2>
-          <p>Раскрой «Что входит в тариф», чтобы увидеть полный список уроков, или перейди в гостевой чат, чтобы заранее ознакомиться с программой изнутри.</p>
-        </div>
-
-        <div class="chats-banner">
-          <div>
-            <h3>Хотите сначала посмотреть программу изнутри?</h3>
-            <p>Заходите в чаты ознакомления — там подробно разобраны форматы, наполнение и ответы на вопросы.</p>
-          </div>
-          <div class="chats-actions">
-            <a href="https://t.me/+v1Ybh73UfBYxNWUy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Чат «Министерство трафика»</a>
-            <a href="https://t.me/+foNc47D-B2g5Nzgy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Гостевой чат «Школы трафика»</a>
-          </div>
+          <p>Раскрой «Что входит в тариф», чтобы увидеть полный список уроков, или перейди в гостевой чат внутри нужной карточки, чтобы ознакомиться с программой изнутри.</p>
         </div>
 
         <div class="grid" id="productsGrid"></div>
@@ -1104,6 +1119,23 @@
     document.getElementById("closeModal").addEventListener("click", closeArticle);
     modal.addEventListener("click", e => { if (e.target === modal) closeArticle(); });
     document.getElementById("modalCtaBtn").addEventListener("click", () => modal.classList.remove("open"));
+
+    // Мерцающая кнопка справа для прокрутки вниз
+    const scrollHintBtn = document.getElementById("scrollHintBtn");
+    scrollHintBtn.addEventListener("click", () => {
+      window.scrollBy({ top: window.innerHeight * 0.78, behavior: "smooth" });
+    });
+
+    function updateScrollHint() {
+      const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 160);
+      if (nearBottom) {
+        scrollHintBtn.classList.add("hidden");
+      } else {
+        scrollHintBtn.classList.remove("hidden");
+      }
+    }
+    window.addEventListener("scroll", updateScrollHint, { passive: true });
+    updateScrollHint();
 
     window.addEventListener("DOMContentLoaded", () => {
       if (location.hash.startsWith("#article-")) {
