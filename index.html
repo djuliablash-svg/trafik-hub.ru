@@ -8,15 +8,14 @@
   <style>
     :root {
       --bg: #090a0f;
-      --bg-card: rgba(20, 23, 32, 0.78);
+      --bg-card: rgba(20, 23, 32, 0.85);
       --bg-card-solid: #141720;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-accent: rgba(239, 68, 68, 0.45);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(239, 68, 68, 0.5);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #ef4444;
       --accent-dark: #b91c1c;
-      --accent-glow: rgba(239, 68, 68, 0.28);
       --radius: 18px;
     }
 
@@ -42,39 +41,46 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
-    /* Навигация */
+    /* Навигация: удобные кнопки-таблетки в 2 ряда на мобильном */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(9, 10, 15, 0.85);
+      z-index: 50;
+      background: rgba(9, 10, 15, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    @media (min-width: 780px) {
+      .nav {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      white-space: nowrap;
     }
     .brand-dot {
       width: 9px;
       height: 9px;
+      min-width: 9px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
@@ -85,41 +91,57 @@
       50% { transform: scale(1.4); opacity: 0.65; }
     }
     .nav-links {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
+    @media (min-width: 780px) {
+      .nav-links {
+        display: flex;
+        width: auto;
+        gap: 10px;
+      }
+    }
     .nav-links a {
-      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #e2e8f0;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      padding: 4px 2px;
-      transition: color 0.2s;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover, .nav-links a:active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--border-accent);
+      color: #fff;
+    }
 
     /* Первый экран */
     .hero {
       position: relative;
-      padding: 48px 0 44px;
+      padding: 32px 0 40px;
       border-bottom: 1px solid var(--border);
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      gap: 28px;
       align-items: center;
     }
     @media (max-width: 860px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
       }
-      .hero { padding: 34px 0 38px; }
     }
 
     .pill {
@@ -128,27 +150,25 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fca5a5;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(26px, 5vw, 44px);
+      font-size: clamp(25px, 5vw, 44px);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.16;
       letter-spacing: -0.02em;
-      margin-bottom: 16px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      color: #ffffff;
     }
     .hero p {
       color: var(--muted);
-      font-size: 15.5px;
-      margin-bottom: 24px;
+      font-size: 15px;
+      margin-bottom: 22px;
       max-width: 580px;
     }
     .hero-actions {
@@ -171,6 +191,9 @@
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: relative;
+      z-index: 5;
+      -webkit-tap-highlight-color: transparent;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -183,25 +206,24 @@
       transform: translateY(-1px);
     }
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       border-color: var(--border);
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
     }
     @media (max-width: 520px) {
       .hero-actions .btn { width: 100%; }
     }
 
-    /* Живая инфографика схемы работы справа / снизу */
+    /* Инфографика справа / снизу */
     .flow-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
+      padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
@@ -210,7 +232,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
@@ -235,7 +257,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .flow-list::before {
       content: "";
@@ -245,6 +267,7 @@
       bottom: 18px;
       width: 2px;
       background: linear-gradient(180deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.7), rgba(239, 68, 68, 0.2));
+      pointer-events: none;
     }
     .flow-pulse {
       position: absolute;
@@ -257,6 +280,7 @@
       box-shadow: 0 0 12px #ef4444, 0 0 20px #ef4444;
       animation: flowMove 3.6s ease-in-out infinite;
       z-index: 2;
+      pointer-events: none;
     }
     @keyframes flowMove {
       0% { top: 18px; opacity: 0; }
@@ -271,15 +295,10 @@
       gap: 14px;
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
       padding: 12px 14px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .flow-item:hover {
-      transform: translateX(4px);
-      border-color: var(--border-accent);
     }
     .flow-icon {
       width: 38px;
@@ -305,13 +324,14 @@
       line-height: 1.4;
     }
 
-    /* Секции */
+    /* Секции (видимы сразу без блокировки невидимостью) */
     section {
-      padding: 54px 0;
+      padding: 48px 0;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 96px;
     }
     .section-head {
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .section-head h2 {
       font-size: clamp(22px, 4vw, 32px);
@@ -327,11 +347,11 @@
 
     /* Плашка гостевых чатов */
     .chats-banner {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(20, 23, 32, 0.9) 100%);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(20, 23, 32, 0.95) 100%);
       border: 1px solid var(--border-accent);
       border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -363,7 +383,7 @@
     /* Карточки */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
       align-items: start;
     }
@@ -380,11 +400,9 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      backdrop-filter: blur(10px);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .card:hover {
-      transform: translateY(-4px);
       border-color: var(--border-accent);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
     }
@@ -435,8 +453,8 @@
     /* Аккордеон состава тарифа */
     details.tariff-details {
       margin-top: 14px;
-      background: rgba(9, 10, 15, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 10, 15, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       overflow: hidden;
     }
@@ -506,7 +524,6 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      position: relative;
     }
     .step-num {
       width: 34px;
@@ -545,28 +562,17 @@
       margin-bottom: 6px;
     }
 
-    /* Анимация появления при скролле */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 80;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -587,11 +593,11 @@
       margin-bottom: 16px;
     }
     .close-btn {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 8px 12px;
       cursor: pointer;
       font-size: 13px;
     }
@@ -641,15 +647,15 @@
     <div class="container nav">
       <div class="brand"><span class="brand-dot"></span>ПРОдвижение | Трафик | Доход</div>
       <nav class="nav-links">
-        <a href="#products">Программы и тарифы</a>
-        <a href="#how">Как получить доступ</a>
+        <a href="#products">Тарифы</a>
+        <a href="#how">Доступ</a>
         <a href="#articles">Статьи</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Главный экран с анимированной инфографикой маршрута -->
+    <!-- Главный экран -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -662,7 +668,7 @@
           </div>
         </div>
 
-        <!-- Инфографика с движущимся потоком -->
+        <!-- Инфографика -->
         <div class="flow-card">
           <div class="flow-header">
             <span>Архитектура системы</span>
@@ -716,7 +722,7 @@
     </section>
 
     <!-- Блок партнёрских программ (появится автоматически, когда добавишь ссылки в OFFERS) -->
-    <section id="offers" class="reveal" style="display: none;">
+    <section id="offers" style="display: none;">
       <div class="container">
         <div class="section-head">
           <h2>Направления для старта и дополнительного дохода</h2>
@@ -727,7 +733,7 @@
     </section>
 
     <!-- Блок тарифов и гостевых чатов -->
-    <section id="products" class="reveal">
+    <section id="products">
       <div class="container">
         <div class="section-head">
           <h2>Готовые программы и тарифы по трафику</h2>
@@ -750,7 +756,7 @@
     </section>
 
     <!-- Блок: Как проходит оплата -->
-    <section id="how" class="reveal">
+    <section id="how">
       <div class="container">
         <div class="section-head">
           <h2>Как получить доступ после оплаты</h2>
@@ -776,8 +782,8 @@
       </div>
     </section>
 
-    <!-- Блок статей (ниже главного экрана) -->
-    <section id="articles" class="reveal">
+    <!-- Блок статей -->
+    <section id="articles">
       <div class="container">
         <div class="section-head">
           <h2>Статьи и ответы на частые вопросы</h2>
@@ -797,7 +803,7 @@
           <div class="article-meta" id="modalMeta"></div>
           <h2 id="modalTitle" style="font-size: 20px; line-height: 1.3;"></h2>
         </div>
-        <button class="close-btn" id="closeModal">Закрыть ✕</button>
+        <button type="button" class="close-btn" id="closeModal">Закрыть ✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-cta" id="modalCtaBox">
@@ -823,10 +829,8 @@
   <script>
     const PRIVACY_TEXT = "На сайте не используются сторонние формы сбора данных без вашего согласия. Переходя по ссылкам на партнёрские программы, формы оплаты или внешние площадки (ВКонтакте, MAX, Telegram), вы переходите на соответствующие ресурсы, где действуют их собственные правила обработки данных и пользовательские соглашения.";
 
-    // Сюда позже добавишь партнёрские карточки
     const OFFERS = [];
 
-    // Тарифы и программы
     const PRODUCTS = [
       {
         tag: "Министерство трафика",
@@ -933,7 +937,6 @@
       }
     ];
 
-    // Статьи (новые добавляй в начало массива ARTICLES)
     const ARTICLES = [
       {
         slug: "s-chego-nachat-v-neyrosetyah-novichku",
@@ -1055,7 +1058,7 @@
             <p>${article.excerpt}</p>
           </div>
           <div class="card-footer">
-            <button class="btn btn-secondary" onclick="openArticle('${article.slug}')">Читать разбор</button>
+            <button type="button" class="btn btn-secondary" onclick="openArticle('${article.slug}')">Читать разбор</button>
           </div>
         `;
         articlesGrid.appendChild(card);
@@ -1101,18 +1104,6 @@
     document.getElementById("closeModal").addEventListener("click", closeArticle);
     modal.addEventListener("click", e => { if (e.target === modal) closeArticle(); });
     document.getElementById("modalCtaBtn").addEventListener("click", () => modal.classList.remove("open"));
-
-    // Анимация появления при скролле
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
     window.addEventListener("DOMContentLoaded", () => {
       if (location.hash.startsWith("#article-")) {
