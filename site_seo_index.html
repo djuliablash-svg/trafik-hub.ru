@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ПРОдвижение | Трафик | Доход — Системы, нейросети и обучение</title>
+  <meta name="description" content="Практический трафик, нейросети, полезные разборы, готовые модули обучения и программы для работы и дохода онлайн." />
+  <link rel="canonical" href="https://trafik-hub.ru/" />
+  <style>
+    :root {
+      --bg: #F5EFE6;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF6F0;
+      --ink: #18181B;
+      --muted: #57534E;
+      --border: rgba(24, 24, 27, 0.14);
+      --border-strong: #18181B;
+      --yellow: #FACC15;
+      --yellow-deep: #EAB308;
+      --blue: #3135D8;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 239, 230, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    @media (min-width: 820px) {
+      .nav {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 13.5px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .brand-pill {
+      display: inline-block;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      transform: rotate(-2deg);
+    }
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+        width: auto;
+        gap: 10px;
+      }
+    }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 820px) {
+      .nav-links a {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+    }
+    .nav-links a:hover, .nav-links a:active {
+      background: var(--yellow);
+      border-color: var(--ink);
+    }
+
+    /* Кнопка-«тарелка» вверх */
+    .saucer-up-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 24px;
+      z-index: 65;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink), 0 12px 24px rgba(0, 0, 0, 0.18);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.92);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .saucer-up-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      animation: saucerFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes saucerFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      padding: 34px 0 44px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 182, 193, 0.48), transparent 45%),
+        radial-gradient(circle at 86% 24%, rgba(167, 243, 208, 0.45), transparent 46%),
+        radial-gradient(circle at 52% 85%, rgba(254, 240, 138, 0.42), transparent 50%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .sticker-tag {
+      display: inline-block;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(27px, 5vw, 45px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: #3F3F46;
+      font-size: 15.5px;
+      margin-bottom: 22px;
+      max-width: 590px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--ink);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      position: relative;
+      z-index: 5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .btn-sm {
+      padding: 10px 15px;
+      font-size: 13px;
+      border-radius: 11px;
+    }
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--ink);
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(24, 24, 27, 0.25);
+    }
+    .btn-dark:hover {
+      background: #27272A;
+      transform: translateY(-1px);
+    }
+    .btn-white {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .btn-white:hover {
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 520px) {
+      .hero-actions .btn { width: 100%; }
+    }
+
+    /* Белые мини-окошки под первым экраном */
+    .care-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .care-strip { grid-template-columns: 1fr; }
+    }
+    .care-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.05);
+    }
+    .care-box strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .care-box span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Белая карточка маршрута */
+    .flow-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(24, 24, 27, 0.08);
+    }
+    .flow-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .flow-top span {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+    }
+    .flow-badge {
+      background: #FEF08A;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .flow-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .flow-steps::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: rgba(24, 24, 27, 0.16);
+      pointer-events: none;
+    }
+    .flow-runner {
+      position: absolute;
+      left: 14px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 3px rgba(49, 53, 216, 0.22);
+      animation: runnerMove 3.6s ease-in-out infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+    @keyframes runnerMove {
+      0% { top: 16px; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: calc(100% - 24px); opacity: 0; }
+    }
+    .flow-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flow-row h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .flow-row p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Секции */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 96px;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      font-size: clamp(23px, 4.2vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 740px;
+    }
+
+    /* Горизонтальная прокрутка карточек */
+    .scroll-section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .scroll-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .h-scroll-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll-track > .card {
+      flex: 0 0 320px;
+      max-width: 86vw;
+      scroll-snap-align: start;
+    }
+    @media (min-width: 820px) {
+      .h-scroll-track > .card {
+        flex: 0 0 360px;
+      }
+    }
+
+    .scroll-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(24, 24, 27, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      position: relative;
+    }
+    .scroll-progress-thumb {
+      height: 100%;
+      width: 34%;
+      background: var(--ink);
+      border-radius: 999px;
+      transform: translateX(0%);
+      transition: transform 0.12s ease-out;
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 22px rgba(24, 24, 27, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 28px rgba(24, 24, 27, 0.1);
+    }
+    .card.highlighted {
+      border: 2.5px solid var(--blue);
+      box-shadow: 0 0 0 4px rgba(49, 53, 216, 0.16), 0 14px 30px rgba(24, 24, 27, 0.12);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #FEF08A;
+      border: 1px solid var(--ink);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .badge-blue {
+      background: #E0E7FF;
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .card h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card h3 a:hover {
+      text-decoration: underline;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Жёлтая плашка «Как это работает» */
+    .how-yellow-box {
+      margin-top: 22px;
+      background: #FEF08A;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+    .how-yellow-box h3 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .how-yellow-box p {
+      font-size: 14px;
+      color: #27272A;
+      margin-bottom: 14px;
+    }
+
+    /* Тёмные плашки-шпаргалки */
+    .dark-prompt-row {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      border: 1.5px solid var(--ink);
+      transition: transform 0.16s ease, background 0.16s ease;
+      margin-bottom: 12px;
+    }
+    .dark-prompt-row:hover {
+      background: #27272A;
+      transform: translateY(-2px);
+    }
+    .dark-prompt-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .yellow-circle {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dark-prompt-title {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .dark-prompt-open {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FEF08A;
+      white-space: nowrap;
+    }
+
+    /* Фильтры программ */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--yellow);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Сетка тарифов */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 400px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Выделенный блок рассрочки на 12 месяцев */
+    .installment-box {
+      background: #EEF2FF;
+      border: 1.5px solid rgba(49, 53, 216, 0.35);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-top: 12px;
+    }
+    .installment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .installment-badge {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .installment-amount {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .installment-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1E1B4B;
+      line-height: 1.4;
+    }
+
+    .full-price-muted {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Аккордеон состава тарифа */
+    details.tariff-details {
+      margin-top: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.tariff-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.tariff-details summary::-webkit-details-marker { display: none; }
+    details.tariff-details summary .arrow {
+      font-size: 11px;
+      transition: transform 0.22s ease;
+    }
+    details.tariff-details[open] summary .arrow { transform: rotate(180deg); }
+    details.tariff-details ul {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    details.tariff-details li {
+      font-size: 12.5px;
+      color: #27272A;
+      padding-left: 17px;
+      position: relative;
+      line-height: 1.42;
+    }
+    details.tariff-details li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Поиск статей */
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--ink); }
+
+    /* Шаги доступа */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    /* Модальное окно (шпаргалки и политика) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 12px 0 var(--ink);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .modal-body p {
+      margin-bottom: 12px;
+      color: #27272A;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .modal-body h4 {
+      margin: 14px 0 6px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .modal-cta {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Плашка согласия на cookie */
+    .cookie-banner {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 85;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 5px 0 var(--ink), 0 16px 36px rgba(0, 0, 0, 0.16);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    @media (min-width: 720px) {
+      .cookie-banner {
+        left: 24px;
+        right: auto;
+        bottom: 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .cookie-banner.show { display: flex; }
+    .cookie-text {
+      font-size: 13px;
+      color: #27272A;
+      line-height: 1.5;
+    }
+    .cookie-text button.inline-link {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .cookie-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 520px) {
+      .cookie-actions .btn { flex: 1; }
+    }
+
+    /* Футер */
+    footer {
+      padding: 32px 0 88px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer a, footer button.link-btn {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-pill">Хаб пользы и систем</span>
+        <span>ПРОдвижение | Трафик | Доход</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#articles">Польза и статьи</a>
+        <a href="#products">Тарифы и рассрочка</a>
+        <a href="#how">Доступ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Кнопка-«тарелка» вверх -->
+  <button type="button" class="saucer-up-btn" id="saucerUpBtn" aria-label="Наверх" title="Наверх">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="14.5" rx="8" ry="3.5"></ellipse>
+      <path d="M12 3v8"></path>
+      <polyline points="8.5 7.5 12 4 15.5 7.5"></polyline>
+    </svg>
+  </button>
+
+  <main>
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="sticker-tag">Сначала польза и ясность • Без давления</span>
+          <h1>Практический трафик, нейросети и понятные системы заработка онлайн</h1>
+          <p>Сначала даю живую пользу и развёрнутые статьи-разборы, чтобы ты сориентировался в темах и не тратил время впустую — а когда захочешь готовую систему, здесь есть программы, тарифы и рассрочка на 12 месяцев.</p>
+          <div class="hero-actions">
+            <a href="#articles" class="btn btn-yellow">Читать полезные статьи ↓</a>
+            <a href="#products" class="btn btn-white">Смотреть тарифы</a>
+          </div>
+          <div class="care-strip">
+            <div class="care-box">
+              <strong>Честная польза на входе</strong>
+              <span>Развёрнутые статьи и ответы до выбора тарифа</span>
+            </div>
+            <div class="care-box">
+              <strong>Гибкий формат</strong>
+              <span>Готовые модули, связки и гостевые чаты</span>
+            </div>
+            <div class="care-box">
+              <strong>Рассрочка на 12 мес.</strong>
+              <span>Первый платёж через месяц без резкой нагрузки</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Белая карточка маршрута -->
+        <div class="flow-panel">
+          <div class="flow-top">
+            <span>Как выстроен путь здесь</span>
+            <span class="flow-badge">С заботой о старте</span>
+          </div>
+          <div class="flow-steps">
+            <div class="flow-runner"></div>
+
+            <div class="flow-row">
+              <div class="flow-num">1</div>
+              <div>
+                <h4>Полезные статьи и разборы</h4>
+                <p>Читаешь подробные материалы по трафику, нейросетям и сомнениям — сразу забираешь практические идеи</p>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-num">2</div>
+              <div>
+                <h4>Знакомство с программой</h4>
+                <p>Раскрываешь состав тарифа или заходишь в гостевой чат, чтобы посмотреть наполнение изнутри</p>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-num">3</div>
+              <div>
+                <h4>Удобная оплата или рассрочка</h4>
+                <p>Выбираешь полную оплату или комфортный платёж на 12 месяцев с первым взносом через месяц</p>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-num">4</div>
+              <div>
+                <h4>Доступ в закрытую группу</h4>
+                <p>Получаешь доступ к материалам, связкам и обновлениям в своём темпе</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Шаг 1: Сначала польза — статьи на отдельных индексируемых страницах -->
+    <section id="articles">
+      <div class="container">
+        <div class="section-head">
+          <h2>Сначала польза: развёрнутые статьи, шпаргалки и ответы на сомнения</h2>
+          <p>Каждая статья открывается на отдельной странице с подробным разбором и подсказками, в каком тарифе собраны нужные инструменты. Листай карточки влево и вправо или воспользуйся поиском.</p>
+        </div>
+
+        <input type="text" id="articleSearch" class="search-input" placeholder="Поиск по статьям и разборам..." />
+
+        <div class="scroll-section-top">
+          <span style="font-size: 13px; font-weight: 700; color: var(--muted);">Статьи и разборы</span>
+          <span class="scroll-tip">← Листай карточки вправо / влево →</span>
+        </div>
+
+        <!-- Статичные ссылки в HTML + удобный рендер для поиска: поисковики видят прямые <a href="..."> -->
+        <div class="h-scroll-track" id="articlesTrack">
+          <article class="card" data-search="с чего начать разбираться в нейросетях новичку без технического опыта тексты визуал автоворонки">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blue">Польза • Нейросети</span>
+                <span style="font-size: 12px; color: var(--muted);">5 декабря 2026</span>
+              </div>
+              <h3><a href="s-chego-nachat-v-neyrosetyah-novichku.html">С чего начать разбираться в нейросетях, если нет технического опыта</a></h3>
+              <p>Почему не нужно учить десятки сервисов сразу, какие 3 задачи дают быстрый результат для текстов, нейровизуала и трафика и в каких тарифах это изучить.</p>
+            </div>
+            <div class="card-footer">
+              <a href="s-chego-nachat-v-neyrosetyah-novichku.html" class="btn btn-white btn-sm">Читать статью полностью →</a>
+            </div>
+          </article>
+
+          <article class="card" data-search="а вдруг у меня не получится разобраться с настройками и трафиком сомнения поддержка с телефона">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blue">Поддержка • Сомнения</span>
+                <span style="font-size: 12px; color: var(--muted);">4 декабря 2026</span>
+              </div>
+              <h3><a href="chto-delat-esli-ne-poluchitsya-razobratsya.html">«А вдруг у меня не получится разобраться с настройками и трафиком?»</a></h3>
+              <p>Честный разбор главного страха перед стартом: как двигаться пошагово даже с обычного телефона и какой формат выбрать, чтобы не оставаться без поддержки.</p>
+            </div>
+            <div class="card-footer">
+              <a href="chto-delat-esli-ne-poluchitsya-razobratsya.html" class="btn btn-white btn-sm">Читать статью полностью →</a>
+            </div>
+          </article>
+
+          <article class="card" data-search="почему один случайный приём трафика не даёт стабильного результата система связки чат боты">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blue">Польза • Трафик</span>
+                <span style="font-size: 12px; color: var(--muted);">3 декабря 2026</span>
+              </div>
+              <h3><a href="pochemu-vazhna-sistema-a-ne-odin-priem.html">Почему один случайный приём трафика не даёт стабильного результата</a></h3>
+              <p>Как объединить источники трафика, упаковку, прогрев и 40+ проверенных связок, чтобы заявки приходили регулярно без хаотичных тестов.</p>
+            </div>
+            <div class="card-footer">
+              <a href="pochemu-vazhna-sistema-a-ne-odin-priem.html" class="btn btn-white btn-sm">Читать статью полностью →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="scroll-progress-bar" aria-hidden="true">
+          <div class="scroll-progress-thumb" id="articlesScrollThumb"></div>
+        </div>
+
+        <!-- Тёмные карточки-шпаргалки -->
+        <div style="margin-top: 24px;">
+          <div class="dark-prompt-row" onclick="openGuide('start')">
+            <div class="dark-prompt-left">
+              <span class="yellow-circle">1</span>
+              <span class="dark-prompt-title">Шпаргалка: с чего начать, чтобы не утонуть в информации</span>
+            </div>
+            <span class="dark-prompt-open">Открыть</span>
+          </div>
+
+          <div class="dark-prompt-row" onclick="openGuide('installment')">
+            <div class="dark-prompt-left">
+              <span class="yellow-circle">2</span>
+              <span class="dark-prompt-title">Как устроена рассрочка на 12 месяцев и платёж через месяц</span>
+            </div>
+            <span class="dark-prompt-open">Открыть</span>
+          </div>
+        </div>
+
+        <!-- Жёлтый блок «Как это работает» -->
+        <div class="how-yellow-box">
+          <h3>Как это работает без спешки и давления</h3>
+          <p>Полезная статья → понятный маршрут → спокойный выбор тарифа или гостевого чата → доступ к материалам и внедрение в удобном темпе.</p>
+          <a href="#products" class="btn btn-dark btn-sm">Перейти к тарифам и расчёту рассрочки ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Шаг 2: Тарифы, состав и рассрочка на 12 месяцев -->
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>Программы и тарифы: полная стоимость и рассрочка на 12 месяцев</h2>
+          <p>Для каждого тарифа показан расчёт на <strong>12 месяцев</strong> с <strong>первым платежом через месяц</strong> — сумма ежемесячного платежа выделена жирным, чтобы было легко оценить нагрузку.</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Фильтр программ">
+          <button type="button" class="filter-btn active" data-filter="all">Все тарифы (5)</button>
+          <button type="button" class="filter-btn" data-filter="Министерство трафика">Министерство трафика</button>
+          <button type="button" class="filter-btn" data-filter="Школа трафика">Школа трафика</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Как проходит доступ -->
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как проходит оплата и выдача доступа</h2>
+          <p>Простая и прозрачная схема без лишних барьеров.</p>
+        </div>
+        <div class="steps">
+          <div class="card">
+            <div class="step-num">01</div>
+            <h4>Выбираешь формат</h4>
+            <p>Смотришь состав тарифа, при желании заходишь в гостевой чат и выбираешь удобный вариант оплаты.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">02</div>
+            <h4>Оформляешь доступ</h4>
+            <p>Переходишь по ссылке оплаты или выбираешь комфортный формат на 12 месяцев с первым платежом через месяц.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">03</div>
+            <h4>Забираешь материалы</h4>
+            <p>Попадаешь в закрытую группу выдачи, где в закрепе собраны уроки, связки и инструкции по работе.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 ПРОдвижение | Трафик | Доход</div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="https://vk.ru/aktionnew" target="_blank" rel="noopener">Группа ВКонтакте</a>
+        <a href="https://max.ru/join/X5A_uQ3M6gy0vBSPxcuST047i4eWE60C4yHjFPznK3E" target="_blank" rel="noopener">Канал в MAX</a>
+        <a href="https://t.me/+v1Ybh73UfBYxNWUy" target="_blank" rel="noopener">Чат Министерства</a>
+        <a href="https://t.me/+foNc47D-B2g5Nzgy" target="_blank" rel="noopener">Чат Школы трафика</a>
+        <button type="button" class="link-btn" id="openPrivacyBtn">Политика конфиденциальности</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Плашка согласия на cookie -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об обработке cookie">
+    <div class="cookie-text">
+      На сайте используются файлы cookie и технические параметры браузера для корректной работы страниц. Подробнее — в <button type="button" class="inline-link" id="cookiePrivacyLink">Политике конфиденциальности</button>.
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-yellow btn-sm" id="acceptCookieBtn">Согласиться</button>
+      <button type="button" class="btn btn-white btn-sm" id="declineCookieBtn">Отказаться</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно для шпаргалок и политики -->
+  <div class="modal-backdrop" id="articleModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <div style="font-size: 11.5px; font-weight: 800; color: var(--blue); margin-bottom: 6px;" id="modalMeta"></div>
+          <h2 id="modalTitle" style="font-size: 20px; line-height: 1.3;"></h2>
+        </div>
+        <button type="button" class="close-btn" id="closeModal">Закрыть ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-cta" id="modalCtaBox">
+        <span style="color: var(--muted); font-size: 13.5px;">Хотите применить это на практике?</span>
+        <a href="#products" id="modalCtaBtn" class="btn btn-yellow btn-sm">Перейти к тарифам</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRIVACY_HTML = `
+      <h4>1. Общие положения</h4>
+      <p>Настоящая Политика конфиденциальности определяет порядок использования сведений и технических данных (включая файлы cookie и локальное хранилище браузера) при посещении сайта.</p>
+      <h4>2. Какие данные и технологии могут использоваться</h4>
+      <p>Сайт не запрашивает платёжные реквизиты и не собирает анкеты напрямую. В браузере могут сохраняться файлы cookie и локальные настройки (например, ваш выбор по обработке cookie), а также стандартные технические данные соединения при загрузке страниц.</p>
+      <h4>3. Переход на сторонние сервисы и площадки оплаты</h4>
+      <p>При переходе по ссылкам на внешние платформы (ВКонтакте, MAX, Telegram), гостевые чаты или страницы оплаты обработка данных осуществляется соответствующими сервисами согласно их собственным политикам конфиденциальности и пользовательским соглашениям.</p>
+      <h4>4. Управление cookie</h4>
+      <p>Вы можете изменить своё решение по cookie или очистить данные браузера в настройках вашего браузера в любое время.</p>
+    `;
+
+    const GUIDES = {
+      start: {
+        meta: "Полезная шпаргалка • Шаг 1",
+        title: "С чего начать, чтобы не утонуть в информации",
+        html: `
+          <p>Когда открываешь десятки статей, каналов и уроков за один день, возникает ощущение, что нужно сделать всё сразу — и руки опускаются.</p>
+          <h4>3 простых шага на старте:</h4>
+          <p><strong>1. Выбери одну площадку и одну задачу.</strong> Например, аккуратно оформить канал или страницу и понять, как люди узнают о твоём предложении.</p>
+          <p><strong>2. Не гонись за сложной техникой в первый день.</strong> Сначала — понятный смысл и живая польза для читателя, а инструменты подключай по мере необходимости.</p>
+          <p><strong>3. Опирайся на готовые связки.</strong> Когда перед глазами есть пошаговый план, экономится время и пропадает страх сделать лишний шаг.</p>
+        `
+      },
+      installment: {
+        meta: "Условия оплаты • Рассрочка 12 месяцев",
+        title: "Как устроена рассрочка на 12 месяцев и платёж через месяц",
+        html: `
+          <p>Чтобы обучение или доступ к системе не били по бюджету в один день, стоимость тарифа можно разбить на <strong>12 месяцев</strong>, а <strong>первый платёж внести через месяц</strong>.</p>
+          <h4>Ориентировочный расчёт по тарифам (на 12 мес.):</h4>
+          <p>• <strong>Министерство трафика — «Самостоятельный»</strong> (полная цена 2 990 ₽): <strong>от 250 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
+          <p>• <strong>Министерство трафика — «Базовый» с поддержкой</strong> (полная цена 5 990 ₽): <strong>от 500 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
+          <p>• <strong>Школа трафика — «Базовый»</strong> (полная цена 3 990 ₽): <strong>от 333 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
+          <p>• <strong>Школа трафика — «Экстра»</strong> (полная цена 5 990 ₽): <strong>от 500 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
+          <p>• <strong>Школа трафика — «Профи»</strong> (полная цена 7 990 ₽): <strong>от 666 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
+          <p style="font-size: 12.5px; color: #57534E;">Примечание: расчёт приведён справочно при делении полной стоимости на 12 месяцев; точные условия рассрочки/оплаты частями и доступность способа определяются при оформлении.</p>
+        `
+      }
+    };
+
+    const PRODUCTS = [
+      {
+        id: "ministry-solo",
+        tag: "Министерство трафика",
+        badgeClass: "badge",
+        title: "Тариф «Самостоятельный»",
+        description: "Для тех, кто хочет получить всю систему «Министерства Трафика и Продаж» и внедрять её в комфортном для себя темпе самостоятельно.",
+        price: 2990,
+        monthly12: 250,
+        buttonText: "Оплатить тариф",
+        payLink: "https://djuliabl.getplatinum.ru/payment/3htNBH7",
+        chatText: "Чат «Министерство трафика»",
+        chatLink: "https://t.me/+v1Ybh73UfBYxNWUy",
+        details: [
+          "Полный доступ ко всей экосистеме: блоки по трафику (Telegram, MAX, Threads, Авито, взаимопиар), продажам в переписке, продукту, контенту, ИИ, воронкам и масштабированию",
+          "40+ проверенных связок, воронок и инструментов под разные ниши (услуги, наставничество, консультации, товары)",
+          "Блок «ИИ и автоматизация»: Софт-Ассистент 2026, автоматические ИИ-воронки, конструктор чат-ботов (ТГ + ВК), автопилот в ВК, карманный копирайтер и дизайнер",
+          "Блок «Быстрый старт и первые продажи»: связка «Заработай до старта» и право рекомендовать инструменты системы",
+          "Доступ к платформе навсегда — можно возвращаться к материалам в любое время",
+          "Регулярные обновления: новые связки и алгоритмы 2 раза в месяц",
+          "Формат без обратной связи и общего чата"
+        ]
+      },
+      {
+        id: "ministry-base",
+        tag: "Министерство трафика",
+        badgeClass: "badge",
+        title: "Тариф «Базовый» (с поддержкой)",
+        description: "Для тех, кто хочет не просто изучать систему, а внедрять её быстрее с обратной связью и разбором вопросов в общем чате.",
+        price: 5990,
+        monthly12: 500,
+        buttonText: "Оплатить тариф",
+        payLink: "https://djuliabl.getplatinum.ru/payment/LNTT1Mn",
+        chatText: "Чат «Министерство трафика»",
+        chatLink: "https://t.me/+v1Ybh73UfBYxNWUy",
+        details: [
+          "Полный доступ ко всей базе «Министерства Трафика и Продаж» со всеми действующими и будущими обновлениями (2 раза в месяц) навсегда",
+          "Все блоки системы: трафик, продажи в переписке без скриптов, 40+ золотых связок, быстрый старт, ИИ-воронки, боты и масштабирование",
+          "Обратная связь в общем чате Министерства: ответы на вопросы по внедрению и разбор возникающих сложностей",
+          "Постоянная поддержка и проверка идей, воронок, офферов, контента и механик продаж до запуска",
+          "Помощь в адаптации системы под твою нишу, продукт или услугу для более быстрого выхода на результат"
+        ]
+      },
+      {
+        id: "school-base",
+        tag: "Школа трафика",
+        badgeClass: "badge badge-blue",
+        title: "Школа трафика — Тариф «Базовый»",
+        description: "Базовый комплект практических уроков и инструментов для привлечения клиентов с ключевых бесплатных и контентных площадок.",
+        price: 3990,
+        monthly12: 333,
+        buttonText: "Оплатить тариф",
+        payLink: "https://djuliabl.getplatinum.ru/payment/iMHoA4B",
+        chatText: "Гостевой чат «Школы трафика»",
+        chatLink: "https://t.me/+foNc47D-B2g5Nzgy",
+        details: [
+          "Создание, упаковка и продвижение канала бесплатными методами",
+          "Целевые рассылки в Telegram + база, рассылка как профессия, рассылка по чатам пиара и вакансий",
+          "Авторассылка в ЛС и по чатам Telegram с телефона (Android)",
+          "Авторассылка в ЛС и по группам WhatsApp + база более 500 групп, рассылки и упоминания",
+          "Входящий поток с Авито, отметки как метод продвижения, инвайтинг (ручной метод)",
+          "Продвижение ВКонтакте, трафик из ОК и трафик с МАКС",
+          "Автопостинг в Telegram, визуал для новичка, Telegram для чайника",
+          "Нейрофотосессия и оживление фотографий, работа с нейросетями",
+          "Заработок на рекламе через Telega.in",
+          "Доступ навсегда, бесплатные обновления, чат помощи и поддержки, право перепродажи"
+        ]
+      },
+      {
+        id: "school-extra",
+        tag: "Школа трафика",
+        badgeClass: "badge badge-blue",
+        title: "Школа трафика — Тариф «Экстра»",
+        description: "Расширенный комплект: включает все материалы Базового тарифа плюс продвинутую автоматизацию, видеоконтент и продающих ботов.",
+        price: 5990,
+        monthly12: 500,
+        buttonText: "Оплатить тариф",
+        payLink: "https://djuliabl.getplatinum.ru/payment/upxNENJ",
+        chatText: "Гостевой чат «Школы трафика»",
+        chatLink: "https://t.me/+foNc47D-B2g5Nzgy",
+        details: [
+          "Включает ВСЕ курсы и инструменты Базового тарифа",
+          "ИИ-аватар для контента и продвижения",
+          "Авторассылка в Telegram на компьютере",
+          "Автопостинг ВКонтакте",
+          "Комментинг в Telegram для привлечения внимания целевой аудитории",
+          "Клиенты с YouTube",
+          "Закупка рекламы в Telegram",
+          "Боты, которые продают (сборка и логика продаж)",
+          "Доступ навсегда, обновления, чат поддержки и право перепродажи"
+        ]
+      },
+      {
+        id: "school-profi",
+        tag: "Школа трафика",
+        badgeClass: "badge badge-blue",
+        title: "Школа трафика — Тариф «Профи»",
+        description: "Максимальный комплект: включает все курсы тарифов «Базовый» и «Экстра», а также флагманские инструменты 2026 года и нейровидео.",
+        price: 7990,
+        monthly12: 666,
+        buttonText: "Оплатить тариф",
+        payLink: "https://djuliabl.getplatinum.ru/payment/Qg74OK7",
+        chatText: "Гостевой чат «Школы трафика»",
+        chatLink: "https://t.me/+foNc47D-B2g5Nzgy",
+        details: [
+          "Включает ВСЕ курсы Базового тарифа и Тарифа Экстра",
+          "Суперрассыльщик 2026 — инструмент для Telegram-продаж (телегр, имитация печати, мини-тегер, невидимый тег)",
+          "Контент-завод — система регулярного производства контента",
+          "Трафик с Threads",
+          "Яндекс Директ с нейросетями",
+          "Создание ИИ-мультфильмов и ИИ-сериалов с нуля до готового фильма",
+          "Доступ навсегда, бесплатные обновления, чат помощи и поддержки, право перепродажи"
+        ]
+      }
+    ];
+
+    function formatRub(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    }
+
+    // Фильтрация карточек статей на главной и индикатор прокрутки
+    const articlesTrack = document.getElementById("articlesTrack");
+    const searchInput = document.getElementById("articleSearch");
+    const scrollThumb = document.getElementById("articlesScrollThumb");
+
+    function filterArticleCards(query = "") {
+      const q = query.trim().toLowerCase();
+      const cards = articlesTrack.querySelectorAll("article.card");
+      cards.forEach(card => {
+        const text = (card.textContent + " " + (card.dataset.search || "")).toLowerCase();
+        card.style.display = text.includes(q) ? "flex" : "none";
+      });
+      updateScrollThumb();
+    }
+
+    function updateScrollThumb() {
+      const maxScroll = articlesTrack.scrollWidth - articlesTrack.clientWidth;
+      if (maxScroll <= 0) {
+        scrollThumb.style.width = "100%";
+        scrollThumb.style.transform = "translateX(0%)";
+        return;
+      }
+      const ratio = articlesTrack.scrollLeft / maxScroll;
+      const thumbWidthPct = 34;
+      const maxShiftPct = (100 - thumbWidthPct) / thumbWidthPct * 100;
+      scrollThumb.style.width = thumbWidthPct + "%";
+      scrollThumb.style.transform = `translateX(${ratio * maxShiftPct}%)`;
+    }
+
+    articlesTrack.addEventListener("scroll", updateScrollThumb, { passive: true });
+    searchInput.addEventListener("input", e => filterArticleCards(e.target.value));
+    updateScrollThumb();
+
+    // Рендер тарифов с подсветкой выбранного по ссылке из статьи (?tariff=...)
+    const productsGrid = document.getElementById("productsGrid");
+    let currentFilter = "all";
+    const urlParams = new URLSearchParams(window.location.search);
+    const highlightedTariffId = urlParams.get("tariff");
+
+    function renderProducts(filter = "all") {
+      currentFilter = filter;
+      productsGrid.innerHTML = "";
+      const list = filter === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(item => item.tag === filter);
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        const isHighlighted = highlightedTariffId && item.id === highlightedTariffId;
+        card.className = "card" + (isHighlighted ? " highlighted" : "");
+        card.id = "tariff-" + item.id;
+
+        const detailsHtml = item.details && item.details.length
+          ? `<details class="tariff-details" ${isHighlighted ? "open" : ""}>
+               <summary><span>Что входит в тариф (${item.details.length})</span><span class="arrow">▼</span></summary>
+               <ul>${item.details.map(point => `<li>${point}</li>`).join("")}</ul>
+             </details>`
+          : "";
+
+        const chatBtnHtml = item.chatLink
+          ? `<a href="${item.chatLink}" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-sm">${item.chatText}</a>`
+          : "";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="${item.badgeClass}">${item.tag}</span>
+              <span class="full-price-muted">Полная цена: ${formatRub(item.price)}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+
+            <div class="installment-box">
+              <div class="installment-top">
+                <span class="installment-badge">Рассрочка 12 мес.</span>
+                <span class="installment-amount">от ${formatRub(item.monthly12)}/мес.</span>
+              </div>
+              <div class="installment-note">Первый платёж — через месяц</div>
+            </div>
+
+            ${detailsHtml}
+          </div>
+          <div class="card-footer">
+            <a href="${item.payLink}" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">${item.buttonText} (${formatRub(item.price)})</a>
+            ${chatBtnHtml}
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.filter);
+      });
+    });
+    renderProducts(currentFilter);
+
+    // Модальное окно для шпаргалок и политики
+    const modal = document.getElementById("articleModal");
+    const modalCtaBox = document.getElementById("modalCtaBox");
+
+    function openGuide(key) {
+      const guide = GUIDES[key];
+      if (!guide) return;
+      document.getElementById("modalMeta").textContent = guide.meta;
+      document.getElementById("modalTitle").textContent = guide.title;
+      document.getElementById("modalBody").innerHTML = guide.html;
+      modalCtaBox.style.display = "flex";
+      const ctaBtn = document.getElementById("modalCtaBtn");
+      ctaBtn.textContent = "Посмотреть тарифы";
+      ctaBtn.href = "#products";
+      modal.classList.add("open");
+    }
+
+    function openPrivacyModal() {
+      document.getElementById("modalMeta").textContent = "Правовая информация";
+      document.getElementById("modalTitle").textContent = "Политика конфиденциальности";
+      document.getElementById("modalBody").innerHTML = PRIVACY_HTML;
+      modalCtaBox.style.display = "none";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("openPrivacyBtn").addEventListener("click", openPrivacyModal);
+    document.getElementById("cookiePrivacyLink").addEventListener("click", openPrivacyModal);
+
+    function closeModal() { modal.classList.remove("open"); }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.getElementById("modalCtaBtn").addEventListener("click", closeModal);
+
+    // Плашка согласия на cookie
+    const cookieBanner = document.getElementById("cookieBanner");
+    const COOKIE_CHOICE_KEY = "trafik_hub_cookie_consent_v1";
+
+    if (!localStorage.getItem(COOKIE_CHOICE_KEY)) {
+      cookieBanner.classList.add("show");
+    }
+
+    document.getElementById("acceptCookieBtn").addEventListener("click", () => {
+      localStorage.setItem(COOKIE_CHOICE_KEY, "accepted");
+      cookieBanner.classList.remove("show");
+    });
+
+    document.getElementById("declineCookieBtn").addEventListener("click", () => {
+      localStorage.setItem(COOKIE_CHOICE_KEY, "declined");
+      cookieBanner.classList.remove("show");
+    });
+
+    // Кнопка-«тарелка» вверх при скролле вверх
+    const saucerUpBtn = document.getElementById("saucerUpBtn");
+    let lastScrollY = window.scrollY;
+
+    saucerUpBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function handleSaucerScroll() {
+      const currentY = window.scrollY;
+      const scrollingUp = currentY < lastScrollY - 4;
+      if (currentY > 260 && scrollingUp) {
+        saucerUpBtn.classList.add("visible");
+      } else if (currentY <= 120 || currentY > lastScrollY + 12) {
+        saucerUpBtn.classList.remove("visible");
+      }
+      lastScrollY = currentY;
+    }
+
+    window.addEventListener("scroll", handleSaucerScroll, { passive: true });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (highlightedTariffId) {
+        const targetEl = document.getElementById("tariff-" + highlightedTariffId);
+        if (targetEl) {
+          setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
