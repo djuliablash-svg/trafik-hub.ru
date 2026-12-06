@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>ПРОдвижение | Трафик | Доход — Системы, нейросети и обучение</title>
   <meta name="description" content="Практический трафик, нейросети, полезные разборы, готовые модули обучения и программы для работы и дохода онлайн." />
+  <link rel="canonical" href="https://trafik-hub.ru/" />
   <style>
     :root {
       --bg: #F5EFE6;
@@ -17,9 +18,6 @@
       --yellow: #FACC15;
       --yellow-deep: #EAB308;
       --blue: #3135D8;
-      --pink: #FF6B9D;
-      --mint: #D9F99D;
-      --peach: #FDE2E4;
       --radius: 22px;
     }
 
@@ -42,7 +40,6 @@
       padding: 0 16px;
     }
 
-    /* Шапка: бренд сверху, вкладки чётко под ним на мобильном */
     header {
       position: sticky;
       top: 0;
@@ -127,7 +124,6 @@
       border-color: var(--ink);
     }
 
-    /* Кнопка-«тарелка» вверх при скролле вверх */
     .saucer-up-btn {
       position: fixed;
       right: 16px;
@@ -161,7 +157,6 @@
       50% { transform: translateY(-5px); }
     }
 
-    /* Первый экран с мягкими пастельными пятнами */
     .hero {
       position: relative;
       padding: 34px 0 44px;
@@ -221,7 +216,6 @@
       margin-bottom: 22px;
     }
 
-    /* Кнопки в тактильном стиле */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -281,7 +275,6 @@
       .hero-actions .btn { width: 100%; }
     }
 
-    /* Белые мини-окошки под первым экраном */
     .care-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -309,7 +302,6 @@
       color: var(--muted);
     }
 
-    /* Белая карточка маршрута «Сначала польза — потом выбор» с бегущим импульсом */
     .flow-panel {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -414,7 +406,6 @@
       line-height: 1.4;
     }
 
-    /* Секции */
     section {
       padding: 52px 0;
       border-bottom: 1px solid var(--border);
@@ -436,7 +427,6 @@
       max-width: 740px;
     }
 
-    /* Горизонтальная прокрутка карточек с видимой полосой-индикатором */
     .scroll-section-top {
       display: flex;
       align-items: center;
@@ -476,7 +466,6 @@
       }
     }
 
-    /* Визуальная полоска-индикатор прокрутки влево/вправо */
     .scroll-progress-bar {
       width: 100%;
       height: 6px;
@@ -495,7 +484,6 @@
       transition: transform 0.12s ease-out;
     }
 
-    /* Белые и акцентные карточки */
     .card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -512,6 +500,10 @@
       transform: translateY(-3px);
       border-color: var(--border-strong);
       box-shadow: 0 12px 28px rgba(24, 24, 27, 0.1);
+    }
+    .card.highlighted {
+      border: 2.5px solid var(--blue);
+      box-shadow: 0 0 0 4px rgba(49, 53, 216, 0.16), 0 14px 30px rgba(24, 24, 27, 0.12);
     }
     .card-top {
       display: flex;
@@ -542,12 +534,18 @@
       color: var(--ink);
       margin-bottom: 8px;
     }
+    .card h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card h3 a:hover {
+      text-decoration: underline;
+    }
     .card p {
       color: var(--muted);
       font-size: 14px;
     }
 
-    /* Блок «Как это работает» в тёплой жёлтой плашке */
     .how-yellow-box {
       margin-top: 22px;
       background: #FEF08A;
@@ -568,7 +566,6 @@
       margin-bottom: 14px;
     }
 
-    /* Тёмные плашки-подсказки / разборы (в стиле «Открыть» с референса) */
     .dark-prompt-row {
       background: var(--ink);
       color: #FFFFFF;
@@ -616,7 +613,6 @@
       white-space: nowrap;
     }
 
-    /* Фильтры программ */
     .filter-tabs {
       display: flex;
       gap: 8px;
@@ -640,7 +636,6 @@
       color: var(--ink);
     }
 
-    /* Сетка тарифов */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
@@ -651,7 +646,6 @@
       .products-grid { grid-template-columns: 1fr; }
     }
 
-    /* Выделенный блок рассрочки на 12 месяцев */
     .installment-box {
       background: #EEF2FF;
       border: 1.5px solid rgba(49, 53, 216, 0.35);
@@ -693,7 +687,6 @@
       color: var(--muted);
     }
 
-    /* Аккордеон состава тарифа */
     details.tariff-details {
       margin-top: 12px;
       background: var(--surface-soft);
@@ -748,7 +741,6 @@
       gap: 9px;
     }
 
-    /* Поиск статей */
     .search-input {
       width: 100%;
       padding: 13px 16px;
@@ -761,14 +753,7 @@
       outline: none;
     }
     .search-input:focus { border-color: var(--ink); }
-    .article-meta {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 6px;
-    }
 
-    /* Шаги доступа */
     .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -789,7 +774,6 @@
       margin-bottom: 10px;
     }
 
-    /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -853,7 +837,6 @@
       flex-wrap: wrap;
     }
 
-    /* Плашка согласия на cookie */
     .cookie-banner {
       position: fixed;
       left: 14px;
@@ -907,7 +890,6 @@
       .cookie-actions .btn { flex: 1; }
     }
 
-    /* Футер без ФИО и ИНН */
     footer {
       padding: 32px 0 88px;
       color: var(--muted);
@@ -941,14 +923,13 @@
         <span>ПРОдвижение | Трафик | Доход</span>
       </div>
       <nav class="nav-links">
-        <a href="#articles">Польза и разборы</a>
+        <a href="#articles">Польза и статьи</a>
         <a href="#products">Тарифы и рассрочка</a>
         <a href="#how">Доступ</a>
       </nav>
     </div>
   </header>
 
-  <!-- Кнопка-«тарелка» вверх при скролле вверх -->
   <button type="button" class="saucer-up-btn" id="saucerUpBtn" aria-label="Наверх" title="Наверх">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="12" cy="14.5" rx="8" ry="3.5"></ellipse>
@@ -958,21 +939,20 @@
   </button>
 
   <main>
-    <!-- Первый экран -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <span class="sticker-tag">Сначала польза и ясность • Без давления</span>
           <h1>Практический трафик, нейросети и понятные системы заработка онлайн</h1>
-          <p>Сначала даю живую пользу и честные разборы, чтобы ты сориентировался в темах и не тратил время впустую — а когда захочешь готовую систему, здесь есть программы, тарифы и рассрочка на 12 месяцев.</p>
+          <p>Сначала даю живую пользу и развёрнутые статьи-разборы, чтобы ты сориентировался в темах и не тратил время впустую — а когда захочешь готовую систему, здесь есть программы, тарифы и рассрочка на 12 месяцев.</p>
           <div class="hero-actions">
-            <a href="#articles" class="btn btn-yellow">Начать с полезных разборов ↓</a>
+            <a href="#articles" class="btn btn-yellow">Читать полезные статьи ↓</a>
             <a href="#products" class="btn btn-white">Смотреть тарифы</a>
           </div>
           <div class="care-strip">
             <div class="care-box">
               <strong>Честная польза на входе</strong>
-              <span>Разборы и ответы на вопросы до выбора тарифа</span>
+              <span>Развёрнутые статьи и ответы до выбора тарифа</span>
             </div>
             <div class="care-box">
               <strong>Гибкий формат</strong>
@@ -985,7 +965,6 @@
           </div>
         </div>
 
-        <!-- Белая карточка маршрута -->
         <div class="flow-panel">
           <div class="flow-top">
             <span>Как выстроен путь здесь</span>
@@ -997,8 +976,8 @@
             <div class="flow-row">
               <div class="flow-num">1</div>
               <div>
-                <h4>Полезные разборы и ответы</h4>
-                <p>Читаешь короткие материалы по трафику, нейросетям и сомнениям — сразу забираешь практические идеи</p>
+                <h4>Полезные статьи и разборы</h4>
+                <p>Читаешь подробные материалы по трафику, нейросетям и сомнениям — сразу забираешь практические идеи</p>
               </div>
             </div>
 
@@ -1030,27 +1009,68 @@
       </div>
     </section>
 
-    <!-- Шаг 1: Сначала польза — горизонтально листаемые карточки разборов + быстрые шпаргалки -->
     <section id="articles">
       <div class="container">
         <div class="section-head">
-          <h2>Сначала польза: разборы, шпаргалки и ответы на сомнения</h2>
-          <p>Листай карточки влево и вправо по полосе снизу или воспользуйся поиском — здесь собраны практические ориентиры, которые можно применить уже сегодня.</p>
+          <h2>Сначала польза: развёрнутые статьи, шпаргалки и ответы на сомнения</h2>
+          <p>Каждая статья открывается на отдельной странице с подробным разбором и подсказками, в каком тарифе собраны нужные инструменты. Листай карточки влево и вправо или воспользуйся поиском.</p>
         </div>
 
         <input type="text" id="articleSearch" class="search-input" placeholder="Поиск по статьям и разборам..." />
 
         <div class="scroll-section-top">
-          <span style="font-size: 13px; font-weight: 700; color: var(--muted);">Полезные карточки</span>
+          <span style="font-size: 13px; font-weight: 700; color: var(--muted);">Статьи и разборы</span>
           <span class="scroll-tip">← Листай карточки вправо / влево →</span>
         </div>
 
-        <div class="h-scroll-track" id="articlesTrack"></div>
+        <div class="h-scroll-track" id="articlesTrack">
+          <article class="card" data-search="с чего начать разбираться в нейросетях новичку без технического опыта тексты визуал автоворонки">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blue">Польза • Нейросети</span>
+                <span style="font-size: 12px; color: var(--muted);">5 декабря 2026</span>
+              </div>
+              <h3><a href="s-chego-nachat-v-neyrosetyah-novichku.html">С чего начать разбираться в нейросетях, если нет технического опыта</a></h3>
+              <p>Почему не нужно учить десятки сервисов сразу, какие 3 задачи дают быстрый результат для текстов, нейровизуала и трафика и в каких тарифах это изучить.</p>
+            </div>
+            <div class="card-footer">
+              <a href="s-chego-nachat-v-neyrosetyah-novichku.html" class="btn btn-white btn-sm">Читать статью полностью →</a>
+            </div>
+          </article>
+
+          <article class="card" data-search="а вдруг у меня не получится разобраться с настройками и трафиком сомнения поддержка с телефона">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blue">Поддержка • Сомнения</span>
+                <span style="font-size: 12px; color: var(--muted);">4 декабря 2026</span>
+              </div>
+              <h3><a href="chto-delat-esli-ne-poluchitsya-razobratsya.html">«А вдруг у меня не получится разобраться с настройками и трафиком?»</a></h3>
+              <p>Честный разбор главного страха перед стартом: как двигаться пошагово даже с обычного телефона и какой формат выбрать, чтобы не оставаться без поддержки.</p>
+            </div>
+            <div class="card-footer">
+              <a href="chto-delat-esli-ne-poluchitsya-razobratsya.html" class="btn btn-white btn-sm">Читать статью полностью →</a>
+            </div>
+          </article>
+
+          <article class="card" data-search="почему один случайный приём трафика не даёт стабильного результата система связки чат боты">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blue">Польза • Трафик</span>
+                <span style="font-size: 12px; color: var(--muted);">3 декабря 2026</span>
+              </div>
+              <h3><a href="pochemu-vazhna-sistema-a-ne-odin-priem.html">Почему один случайный приём трафика не даёт стабильного результата</a></h3>
+              <p>Как объединить источники трафика, упаковку, прогрев и 40+ проверенных связок, чтобы заявки приходили регулярно без хаотичных тестов.</p>
+            </div>
+            <div class="card-footer">
+              <a href="pochemu-vazhna-sistema-a-ne-odin-priem.html" class="btn btn-white btn-sm">Читать статью полностью →</a>
+            </div>
+          </article>
+        </div>
+
         <div class="scroll-progress-bar" aria-hidden="true">
           <div class="scroll-progress-thumb" id="articlesScrollThumb"></div>
         </div>
 
-        <!-- Тёмные карточки-подсказки в стиле референса -->
         <div style="margin-top: 24px;">
           <div class="dark-prompt-row" onclick="openGuide('start')">
             <div class="dark-prompt-left">
@@ -1069,16 +1089,14 @@
           </div>
         </div>
 
-        <!-- Жёлтый блок «Как это работает» в стиле референса -->
         <div class="how-yellow-box">
           <h3>Как это работает без спешки и давления</h3>
-          <p>Полезный разбор → понятный маршрут → спокойный выбор тарифа или гостевого чата → доступ к материалам и внедрение в удобном темпе.</p>
+          <p>Полезная статья → понятный маршрут → спокойный выбор тарифа или гостевого чата → доступ к материалам и внедрение в удобном темпе.</p>
           <a href="#products" class="btn btn-dark btn-sm">Перейти к тарифам и расчёту рассрочки ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- Шаг 2: Тарифы, состав и рассрочка на 12 месяцев -->
     <section id="products">
       <div class="container">
         <div class="section-head">
@@ -1096,7 +1114,6 @@
       </div>
     </section>
 
-    <!-- Как проходит доступ -->
     <section id="how">
       <div class="container">
         <div class="section-head">
@@ -1137,7 +1154,6 @@
     </div>
   </footer>
 
-  <!-- Плашка согласия на cookie -->
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об обработке cookie">
     <div class="cookie-text">
       На сайте используются файлы cookie и технические параметры браузера для корректной работы страниц. Подробнее — в <button type="button" class="inline-link" id="cookiePrivacyLink">Политике конфиденциальности</button>.
@@ -1148,12 +1164,11 @@
     </div>
   </div>
 
-  <!-- Модальное окно -->
   <div class="modal-backdrop" id="articleModal" aria-hidden="true">
     <div class="modal">
       <div class="modal-top">
         <div>
-          <div class="article-meta" id="modalMeta"></div>
+          <div style="font-size: 11.5px; font-weight: 800; color: var(--blue); margin-bottom: 6px;" id="modalMeta"></div>
           <h2 id="modalTitle" style="font-size: 20px; line-height: 1.3;"></h2>
         </div>
         <button type="button" class="close-btn" id="closeModal">Закрыть ✕</button>
@@ -1208,6 +1223,7 @@
 
     const PRODUCTS = [
       {
+        id: "ministry-solo",
         tag: "Министерство трафика",
         badgeClass: "badge",
         title: "Тариф «Самостоятельный»",
@@ -1229,6 +1245,7 @@
         ]
       },
       {
+        id: "ministry-base",
         tag: "Министерство трафика",
         badgeClass: "badge",
         title: "Тариф «Базовый» (с поддержкой)",
@@ -1248,6 +1265,7 @@
         ]
       },
       {
+        id: "school-base",
         tag: "Школа трафика",
         badgeClass: "badge badge-blue",
         title: "Школа трафика — Тариф «Базовый»",
@@ -1272,6 +1290,7 @@
         ]
       },
       {
+        id: "school-extra",
         tag: "Школа трафика",
         badgeClass: "badge badge-blue",
         title: "Школа трафика — Тариф «Экстра»",
@@ -1295,6 +1314,7 @@
         ]
       },
       {
+        id: "school-profi",
         tag: "Школа трафика",
         badgeClass: "badge badge-blue",
         title: "Школа трафика — Тариф «Профи»",
@@ -1317,86 +1337,20 @@
       }
     ];
 
-    const ARTICLES = [
-      {
-        slug: "s-chego-nachat-v-neyrosetyah-novichku",
-        category: "Польза • Нейросети",
-        date: "5 декабря 2026",
-        title: "С чего начать разбираться в нейросетях, если нет технического опыта",
-        excerpt: "Как выбрать одну практическую задачу вместо десятков вкладок и получить понятный результат уже на старте.",
-        content: [
-          "Главная ошибка новичков — открывать сразу двадцать разных нейросетей и пытаться изучить всё подряд. В итоге накапливается усталость, а понятного рабочего навыка нет.",
-          "Гораздо проще выбрать одну практическую задачу: структурировать тексты и посты, подготовить визуал или собрать связку для привлечения внимания и заявок.",
-          "Когда базовая логика ясна, готовые модули и разборы инструментов помогают внедрить всё быстрее и без лишних проб."
-        ],
-        ctaText: "Посмотреть тарифы и рассрочку",
-        ctaTarget: "#products"
-      },
-      {
-        slug: "chto-delat-esli-ne-poluchitsya-razobratsya",
-        category: "Поддержка • Сомнения",
-        date: "4 декабря 2026",
-        title: "«А вдруг у меня не получится разобраться с настройками и трафиком?»",
-        excerpt: "Честный разбор главного барьера и почему пошаговая структура экономит время и нервы на старте.",
-        content: [
-          "Сомнение «вдруг не разберусь» чаще всего возникает из-за разрозненной информации: когда советы взяты из разных источников и не связаны в единый маршрут.",
-          "Двигаться проще по шагам: сначала понять, откуда идёт аудитория и как она взаимодействует с предложением, затем выбрать подходящий формат обучения и инструментов.",
-          "В карточках ниже можно раскрыть состав каждого тарифа, зайти в гостевой чат или воспользоваться рассрочкой на 12 месяцев."
-        ],
-        ctaText: "Перейти к тарифам",
-        ctaTarget: "#products"
-      },
-      {
-        slug: "pochemu-vazhna-sistema-a-ne-odin-priem",
-        category: "Польза • Трафик",
-        date: "3 декабря 2026",
-        title: "Почему один случайный приём трафика не даёт стабильного результата",
-        excerpt: "Как связать площадку, пользу для человека и понятный следующий шаг, чтобы не сливать усилия впустую.",
-        content: [
-          "Даже хороший источник трафика работает нестабильно, если человек попадает в пустоту или не понимает, что делать дальше.",
-          "Связка работает тогда, когда на входе есть реальная польза, прозрачные шаги и спокойный переход к следующему этапу без давления.",
-          "Именно по такому принципу устроены программы и тарифы ниже — можно выбрать формат под свой темп."
-        ],
-        ctaText: "Выбрать программу",
-        ctaTarget: "#products"
-      }
-    ];
-
     function formatRub(num) {
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
     }
 
-    // Рендер листаемых карточек пользы
     const articlesTrack = document.getElementById("articlesTrack");
     const searchInput = document.getElementById("articleSearch");
     const scrollThumb = document.getElementById("articlesScrollThumb");
 
-    function renderArticles(filter = "") {
-      articlesTrack.innerHTML = "";
-      const q = filter.trim().toLowerCase();
-      const filtered = ARTICLES.filter(a =>
-        a.title.toLowerCase().includes(q) ||
-        a.excerpt.toLowerCase().includes(q) ||
-        a.category.toLowerCase().includes(q)
-      );
-
-      filtered.forEach(article => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="badge badge-blue">${article.category}</span>
-              <span style="font-size: 12px; color: var(--muted);">${article.date}</span>
-            </div>
-            <h3>${article.title}</h3>
-            <p>${article.excerpt}</p>
-          </div>
-          <div class="card-footer">
-            <button type="button" class="btn btn-white btn-sm" onclick="openArticle('${article.slug}')">Читать разбор →</button>
-          </div>
-        `;
-        articlesTrack.appendChild(card);
+    function filterArticleCards(query = "") {
+      const q = query.trim().toLowerCase();
+      const cards = articlesTrack.querySelectorAll("article.card");
+      cards.forEach(card => {
+        const text = (card.textContent + " " + (card.dataset.search || "")).toLowerCase();
+        card.style.display = text.includes(q) ? "flex" : "none";
       });
       updateScrollThumb();
     }
@@ -1416,12 +1370,13 @@
     }
 
     articlesTrack.addEventListener("scroll", updateScrollThumb, { passive: true });
-    searchInput.addEventListener("input", e => renderArticles(e.target.value));
-    renderArticles();
+    searchInput.addEventListener("input", e => filterArticleCards(e.target.value));
+    updateScrollThumb();
 
-    // Рендер тарифов с рассрочкой на 12 месяцев и первым платежом через месяц
     const productsGrid = document.getElementById("productsGrid");
     let currentFilter = "all";
+    const urlParams = new URLSearchParams(window.location.search);
+    const highlightedTariffId = urlParams.get("tariff");
 
     function renderProducts(filter = "all") {
       currentFilter = filter;
@@ -1432,10 +1387,12 @@
 
       list.forEach(item => {
         const card = document.createElement("div");
-        card.className = "card";
+        const isHighlighted = highlightedTariffId && item.id === highlightedTariffId;
+        card.className = "card" + (isHighlighted ? " highlighted" : "");
+        card.id = "tariff-" + item.id;
 
         const detailsHtml = item.details && item.details.length
-          ? `<details class="tariff-details">
+          ? `<details class="tariff-details" ${isHighlighted ? "open" : ""}>
                <summary><span>Что входит в тариф (${item.details.length})</span><span class="arrow">▼</span></summary>
                <ul>${item.details.map(point => `<li>${point}</li>`).join("")}</ul>
              </details>`
@@ -1482,23 +1439,8 @@
     });
     renderProducts(currentFilter);
 
-    // Модальное окно для статей, шпаргалок и политики конфиденциальности
     const modal = document.getElementById("articleModal");
     const modalCtaBox = document.getElementById("modalCtaBox");
-
-    function openArticle(slug) {
-      const article = ARTICLES.find(a => a.slug === slug);
-      if (!article) return;
-      document.getElementById("modalMeta").textContent = `${article.category} • ${article.date}`;
-      document.getElementById("modalTitle").textContent = article.title;
-      document.getElementById("modalBody").innerHTML = article.content.map(p => `<p>${p}</p>`).join("");
-      modalCtaBox.style.display = "flex";
-      const ctaBtn = document.getElementById("modalCtaBtn");
-      ctaBtn.textContent = article.ctaText || "Перейти к тарифам";
-      ctaBtn.href = article.ctaTarget || "#products";
-      modal.classList.add("open");
-      history.replaceState(null, "", `#article-${slug}`);
-    }
 
     function openGuide(key) {
       const guide = GUIDES[key];
@@ -1524,18 +1466,11 @@
     document.getElementById("openPrivacyBtn").addEventListener("click", openPrivacyModal);
     document.getElementById("cookiePrivacyLink").addEventListener("click", openPrivacyModal);
 
-    function closeArticle() {
-      modal.classList.remove("open");
-      if (location.hash.startsWith("#article-")) {
-        history.replaceState(null, "", window.location.pathname);
-      }
-    }
+    function closeModal() { modal.classList.remove("open"); }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.getElementById("modalCtaBtn").addEventListener("click", closeModal);
 
-    document.getElementById("closeModal").addEventListener("click", closeArticle);
-    modal.addEventListener("click", e => { if (e.target === modal) closeArticle(); });
-    document.getElementById("modalCtaBtn").addEventListener("click", () => modal.classList.remove("open"));
-
-    // Плашка согласия на cookie
     const cookieBanner = document.getElementById("cookieBanner");
     const COOKIE_CHOICE_KEY = "trafik_hub_cookie_consent_v1";
 
@@ -1553,7 +1488,6 @@
       cookieBanner.classList.remove("show");
     });
 
-    // Кнопка-«тарелка» вверх при скролле вверх
     const saucerUpBtn = document.getElementById("saucerUpBtn");
     let lastScrollY = window.scrollY;
 
@@ -1575,9 +1509,11 @@
     window.addEventListener("scroll", handleSaucerScroll, { passive: true });
 
     window.addEventListener("DOMContentLoaded", () => {
-      if (location.hash.startsWith("#article-")) {
-        const slug = location.hash.replace("#article-", "");
-        openArticle(slug);
+      if (highlightedTariffId) {
+        const targetEl = document.getElementById("tariff-" + highlightedTariffId);
+        if (targetEl) {
+          setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+        }
       }
     });
   </script>
