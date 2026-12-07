@@ -183,18 +183,6 @@
       }
     }
 
-    .sticker-tag {
-      display: inline-block;
-      background: var(--yellow);
-      border: 1.5px solid var(--ink);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 13px;
-      border-radius: 999px;
-      transform: rotate(-1.5deg);
-      margin-bottom: 14px;
-    }
     .hero h1 {
       font-size: clamp(27px, 5vw, 45px);
       font-weight: 900;
@@ -275,136 +263,73 @@
       .hero-actions .btn { width: 100%; }
     }
 
-    .care-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 600px) {
-      .care-strip { grid-template-columns: 1fr; }
-    }
-    .care-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.05);
-    }
-    .care-box strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-    .care-box span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .flow-panel {
+    .checklist-panel {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 24px;
-      padding: 20px;
+      padding: clamp(18px, 3vw, 26px);
       box-shadow: 0 12px 30px rgba(24, 24, 27, 0.08);
+      scroll-margin-top: 100px;
     }
-    .flow-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .checklist-panel h2 {
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .checklist-panel p { margin-bottom: 14px; }
+    .checklist-items {
+      list-style: none;
+      display: grid;
       gap: 8px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      margin: 0 0 14px;
+      padding: 0;
     }
-    .flow-top span {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ink);
+    .checklist-items label {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
     }
-    .flow-badge {
-      background: #FEF08A;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .checklist-items input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ink);
     }
-    .flow-steps {
-      position: relative;
+    .checklist-panel .checklist-example {
+      margin-bottom: 0;
+      font-size: 13px;
+    }
+    .program-comparison {
+      margin-bottom: 26px;
+      scroll-margin-top: 100px;
+    }
+    .program-comparison > h3 { margin-bottom: 12px; }
+    .program-comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 14px;
+    }
+    .program-choice {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .flow-steps::before {
-      content: "";
-      position: absolute;
-      left: 18px;
-      top: 16px;
-      bottom: 16px;
-      width: 2px;
-      background: rgba(24, 24, 27, 0.16);
-      pointer-events: none;
-    }
-    .flow-runner {
-      position: absolute;
-      left: 14px;
-      top: 16px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--blue);
-      box-shadow: 0 0 0 3px rgba(49, 53, 216, 0.22);
-      animation: runnerMove 3.6s ease-in-out infinite;
-      z-index: 2;
-      pointer-events: none;
-    }
-    @keyframes runnerMove {
-      0% { top: 16px; opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { top: calc(100% - 24px); opacity: 0; }
-    }
-    .flow-row {
-      display: flex;
       align-items: flex-start;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
+      gap: 10px;
+      padding: 18px;
+      border: 1.5px solid var(--ink);
+      border-radius: 18px;
+      background: #FEF3C7;
+      box-shadow: 0 4px 0 var(--ink);
     }
-    .flow-num {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      border-radius: 9px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .flow-row h4 {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-    .flow-row p {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.4;
-    }
+    .program-choice + .program-choice { background: #D1FAE5; }
+    .program-choice h4 { font-size: 19px; line-height: 1.2; }
+    .program-choice p { color: var(--muted); }
+    .program-choice .btn { margin-top: auto; }
 
     section {
       padding: 52px 0;
@@ -942,69 +867,24 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="sticker-tag">Сначала польза и ясность • Без давления</span>
-          <h1>Практический трафик, нейросети и понятные системы заработка онлайн</h1>
-          <p>Сначала даю живую пользу и развёрнутые статьи-разборы, чтобы ты сориентировался в темах и не тратил время впустую — а когда захочешь готовую систему, здесь есть программы, тарифы и рассрочка на 12 месяцев.</p>
+          <h1>Как привлекать клиентов из ВК и Telegram, если вы продвигаете свои услуги</h1>
+          <p>Начните с простой проверки: куда попадает человек после клика, что он там получает и как может обратиться к вам. Ниже — чек-лист и пример, который можно адаптировать под свою услугу.</p>
           <div class="hero-actions">
-            <a href="#articles" class="btn btn-yellow">Читать полезные статьи ↓</a>
-            <a href="#products" class="btn btn-white">Смотреть тарифы</a>
-          </div>
-          <div class="care-strip">
-            <div class="care-box">
-              <strong>Честная польза на входе</strong>
-              <span>Развёрнутые статьи и ответы до выбора тарифа</span>
-            </div>
-            <div class="care-box">
-              <strong>Гибкий формат</strong>
-              <span>Готовые модули, связки и гостевые чаты</span>
-            </div>
-            <div class="care-box">
-              <strong>Рассрочка на 12 мес.</strong>
-              <span>Первый платёж через месяц без резкой нагрузки</span>
-            </div>
+            <a href="#checklist" class="btn btn-yellow">Проверить путь клиента</a>
+            <a href="#compare-programs" class="btn btn-white">Сравнить программы</a>
           </div>
         </div>
 
-        <div class="flow-panel">
-          <div class="flow-top">
-            <span>Как выстроен путь здесь</span>
-            <span class="flow-badge">С заботой о старте</span>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-runner"></div>
-
-            <div class="flow-row">
-              <div class="flow-num">1</div>
-              <div>
-                <h4>Полезные статьи и разборы</h4>
-                <p>Читаешь подробные материалы по трафику, нейросетям и сомнениям — сразу забираешь практические идеи</p>
-              </div>
-            </div>
-
-            <div class="flow-row">
-              <div class="flow-num">2</div>
-              <div>
-                <h4>Знакомство с программой</h4>
-                <p>Раскрываешь состав тарифа или заходишь в гостевой чат, чтобы посмотреть наполнение изнутри</p>
-              </div>
-            </div>
-
-            <div class="flow-row">
-              <div class="flow-num">3</div>
-              <div>
-                <h4>Удобная оплата или рассрочка</h4>
-                <p>Выбираешь полную оплату или комфортный платёж на 12 месяцев с первым взносом через месяц</p>
-              </div>
-            </div>
-
-            <div class="flow-row">
-              <div class="flow-num">4</div>
-              <div>
-                <h4>Доступ в закрытую группу</h4>
-                <p>Получаешь доступ к материалам, связкам и обновлениям в своём темпе</p>
-              </div>
-            </div>
-          </div>
+        <div class="checklist-panel" id="checklist">
+          <h2>Проверьте путь клиента за 5 минут</h2>
+          <p>Откройте свой пост на телефоне и пройдите по ссылке. Отметьте, что уже работает.</p>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox" /> Ссылка открывает нужную страницу с телефона.</label></li>
+            <li><label><input type="checkbox" /> Сразу понятно, что я получу и чем это поможет.</label></li>
+            <li><label><input type="checkbox" /> На странице есть то, что обещано в посте.</label></li>
+            <li><label><input type="checkbox" /> Видно, как задать вопрос или обратиться за услугой.</label></li>
+          </ul>
+          <p class="checklist-example"><strong>Например:</strong> пост о подготовке к сложному разговору → памятка с тремя вопросами → кнопка «Написать специалисту».</p>
         </div>
       </div>
     </section>
@@ -1102,6 +982,24 @@
         <div class="section-head">
           <h2>Программы и тарифы: полная стоимость и рассрочка на 12 месяцев</h2>
           <p>Для каждого тарифа показан расчёт на <strong>12 месяцев</strong> с <strong>первым платежом через месяц</strong> — сумма ежемесячного платежа выделена жирным, чтобы было легко оценить нагрузку.</p>
+        </div>
+
+        <div class="program-comparison" id="compare-programs">
+          <h3>Какую программу выбрать</h3>
+          <div class="program-comparison-grid">
+            <article class="program-choice">
+              <h4>Министерство трафика</h4>
+              <strong>Собрать систему привлечения и продаж</strong>
+              <p>Трафик, воронки, боты и продажи в переписке. Можно внедрять самостоятельно или выбрать тариф с обратной связью в общем чате.</p>
+              <a class="btn btn-white btn-sm" href="#tariff-ministry-solo" data-program="Министерство трафика">Тарифы Министерства от 2 990 ₽</a>
+            </article>
+            <article class="program-choice">
+              <h4>Школа трафика</h4>
+              <strong>Освоить способы привлечения клиентов</strong>
+              <p>Практические уроки по площадкам и инструментам. В расширенных тарифах есть автоматизация, видеоконтент и боты.</p>
+              <a class="btn btn-white btn-sm" href="#tariff-school-base" data-program="Школа трафика">Тарифы Школы от 3 990 ₽</a>
+            </article>
+          </div>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Фильтр программ">
@@ -1429,6 +1327,12 @@
         productsGrid.appendChild(card);
       });
     }
+
+    document.querySelectorAll("[data-program]").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelector(`.filter-btn[data-filter="${link.dataset.program}"]`).click();
+      });
+    });
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
