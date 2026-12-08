@@ -752,6 +752,35 @@
       font-size: 15px;
       font-weight: 800;
     }
+    #installment-guide {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      scroll-margin-top: 96px;
+    }
+    .payment-guide {
+      margin: 0;
+      padding-inline-start: 1.5rem;
+    }
+    .payment-guide li {
+      padding-inline-start: 0.3rem;
+      margin-bottom: 20px;
+    }
+    .payment-guide h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    .payment-guide img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+    .payment-estimates summary { cursor: pointer; font-weight: 700; }
+    .payment-estimates p:first-of-type { margin-top: 8px; }
+
     .modal-cta {
       margin-top: 20px;
       padding-top: 16px;
@@ -1002,13 +1031,13 @@
             <span class="dark-prompt-open">Открыть</span>
           </div>
 
-          <div class="dark-prompt-row" onclick="openGuide('installment')">
-            <div class="dark-prompt-left">
+          <button type="button" class="dark-prompt-row" id="installment-guide" onclick="openGuide('installment')">
+            <span class="dark-prompt-left">
               <span class="yellow-circle">2</span>
-              <span class="dark-prompt-title">Как устроена рассрочка на 12 месяцев и платёж через месяц</span>
-            </div>
+              <span class="dark-prompt-title">Как оплатить сразу или в рассрочку</span>
+            </span>
             <span class="dark-prompt-open">Открыть</span>
-          </div>
+          </button>
         </div>
 
         <div class="how-yellow-box">
@@ -1172,17 +1201,38 @@
         `
       },
       installment: {
-        meta: "Условия оплаты • Рассрочка 12 месяцев",
-        title: "Как устроена рассрочка на 12 месяцев и платёж через месяц",
+        meta: "Инструкция по оплате",
+        title: "Как оплатить сразу или в рассрочку",
         html: `
-          <p>Чтобы обучение или доступ к системе не били по бюджету в один день, стоимость тарифа можно разбить на <strong>12 месяцев</strong>, а <strong>первый платёж внести через месяц</strong>.</p>
-          <h4>Ориентировочный расчёт по тарифам (на 12 мес.):</h4>
-          <p>• <strong>Министерство трафика — «Самостоятельный»</strong> (полная цена 2 990 ₽): <strong>от 250 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
-          <p>• <strong>Министерство трафика — «Базовый» с поддержкой</strong> (полная цена 5 990 ₽): <strong>от 500 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
-          <p>• <strong>Школа трафика — «Базовый»</strong> (полная цена 3 990 ₽): <strong>от 333 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
-          <p>• <strong>Школа трафика — «Экстра»</strong> (полная цена 5 990 ₽): <strong>от 500 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
-          <p>• <strong>Школа трафика — «Профи»</strong> (полная цена 7 990 ₽): <strong>от 666 ₽/мес.</strong>, первый платёж через 1 месяц.</p>
-          <p style="font-size: 12.5px; color: #57534E;">Примечание: расчёт приведён справочно при делении полной стоимости на 12 месяцев; точные условия рассрочки/оплаты частями и доступность способа определяются при оформлении.</p>
+          <p>Показываем оформление на примере тарифа «Профи». Название тарифа, стоимость и доступные способы оплаты могут отличаться.</p>
+          <ol class="payment-guide">
+            <li>
+              <h3>Выберите тариф и заполните контакты</h3>
+              <p>В карточке тарифа нажмите <strong>«Оплатить тариф»</strong>. На странице GetPlatinum проверьте название и сумму заказа, введите email, ФИО и телефон. Ознакомьтесь с условиями обработки данных, отметьте согласие и нажмите <strong>«Перейти к оплате»</strong>.</p>
+              <img src="assets/payment-guide/contact-details.png" width="538" height="550" loading="lazy" decoding="async" alt="Поля email, ФИО, телефон и кнопка «Перейти к оплате»">
+            </li>
+            <li>
+              <h3>Для полной оплаты выберите способ</h3>
+              <p>На экране <strong>«Оплата заказа»</strong> выберите удобный способ из доступных. Например, банковскую карту, СБП или Яндекс Пэй. Следуйте подсказкам выбранного сервиса.</p>
+              <img src="assets/payment-guide/pay-in-full.png" width="493" height="555" loading="lazy" decoding="async" alt="Экран оплаты банковской картой, через СБП или платёжным сервисом">
+            </li>
+            <li>
+              <h3>Для рассрочки прокрутите экран ниже</h3>
+              <p>Найдите раздел <strong>«Купить в рассрочку или в кредит»</strong> и нажмите <strong>«Выбрать рассрочку или кредит»</strong>.</p>
+              <img src="assets/payment-guide/choose-installments.png" width="521" height="542" loading="lazy" decoding="async" alt="Кнопка «Выбрать рассрочку или кредит» ниже способов полной оплаты">
+            </li>
+            <li>
+              <h3>Сравните Яндекс Сплит и Т‑Банк</h3>
+              <p>Посмотрите условия каждого доступного варианта. Для <strong>Т‑Банка</strong> сначала выберите период. Перед оформлением сравните срок, дату первого платежа, график и итоговую сумму. Выберите вариант, который вам подходит.</p>
+              <img src="assets/payment-guide/compare-providers.png" width="475" height="569" loading="lazy" decoding="async" alt="Яндекс Сплит и Т‑Банк с полем выбора периода">
+            </li>
+          </ol>
+          <details class="payment-estimates">
+            <summary>Ориентировочный расчёт на 12 месяцев</summary>
+            <p>Министерство трафика — «Самостоятельный» от 250 ₽/мес., «Базовый» с поддержкой от 500 ₽/мес.</p>
+            <p>Школа трафика — «Базовый» от 333 ₽/мес., «Экстра» от 500 ₽/мес., «Профи» от 666 ₽/мес.</p>
+            <p>Это расчёт по стоимости тарифа. Фактический платёж и дата первого списания зависят от выбранного способа оформления.</p>
+          </details>
         `
       }
     };
@@ -1425,6 +1475,9 @@
       ctaBtn.textContent = "Посмотреть тарифы";
       ctaBtn.href = "#products";
       modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      modal.querySelector(".modal").scrollTop = 0;
+      document.getElementById("closeModal").focus();
     }
 
     function openPrivacyModal() {
@@ -1438,7 +1491,10 @@
     document.getElementById("openPrivacyBtn").addEventListener("click", openPrivacyModal);
     document.getElementById("cookiePrivacyLink").addEventListener("click", openPrivacyModal);
 
-    function closeModal() { modal.classList.remove("open"); }
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     document.getElementById("modalCtaBtn").addEventListener("click", closeModal);
