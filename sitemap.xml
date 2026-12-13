@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://trafik-hub.ru/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -33,5 +33,10 @@
   </url>
   <url>
     <loc>https://trafik-hub.ru/kak-otsenit-model-zarabotka-v-telegram.html</loc>
+  </url>
+  <url>
+    <loc>https://trafik-hub.ru/chto-napisat-v-zakrepe-telegram-kanala.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
