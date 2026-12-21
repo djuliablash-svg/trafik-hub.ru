@@ -4,6 +4,7 @@
   window.trafikHubAnalyticsLoaded = true;
   const key = "trafik_hub_analytics_webvisor_consent_v1";
   const counter = 115241763;
+  const noticeKey = "trafik_hub_analytics_notice_v1";
   const get = () => { try { return localStorage.getItem(key); } catch { return null; } };
   const set = value => { try { localStorage.setItem(key, value); } catch {} };
   let running = false;
@@ -29,37 +30,35 @@
     document.head.append(tag);
   }
   function controls() {
-    if (get() === "accepted") start();
-    const link = document.createElement("button");
-    link.type = "button";
+    if (get() !== "declined") start();
+    const link = document.createElement("a");
+    link.href = "/privacy-analytics.html";
     link.className = "th-analytics-settings";
-    link.dataset.analyticsSettings = "";
     link.textContent = "Настройки аналитики";
     (document.querySelector("footer") || document.body).append(link);
     const panel = document.createElement("section");
     panel.className = "th-analytics-panel";
-    panel.setAttribute("aria-label", "Настройки аналитики");
+    panel.setAttribute("aria-label", "Уведомление об аналитике");
     panel.hidden = true;
-    panel.innerHTML = '<p>С вашего согласия Яндекс Метрика помогает понять, как пользуются сайтом. Вебвизор записывает действия на странице: клики и прокрутку. Ввод текста скрыт. <a href="/privacy-analytics.html">Подробнее</a></p><div><button type="button" data-choice="accepted">Разрешить аналитику и запись</button><button type="button" data-choice="declined">Отказаться</button></div>';
+    panel.innerHTML = '<p>На сайте используются cookie, Яндекс Метрика и Вебвизор для сбора статистики. <a href="/privacy-analytics.html">Подробнее</a></p><button type="button" data-notice-dismiss>Понятно</button>';
     document.body.append(panel);
-    if (!get()) panel.hidden = false;
+    try { panel.hidden = localStorage.getItem(noticeKey) === "seen" || get() === "declined"; }
+    catch { panel.hidden = false; }
     document.addEventListener("click", event => {
       if (!(event.target instanceof Element)) return;
-      if (event.target.closest("[data-analytics-settings]")) {
-        panel.hidden = false;
-        panel.querySelector("button").focus();
+      if (event.target.closest("[data-notice-dismiss]")) {
+        try { localStorage.setItem(noticeKey, "seen"); } catch {}
+        panel.hidden = true;
       }
-    });
-    panel.addEventListener("click", event => {
       const value = event.target.closest("[data-choice]")?.dataset.choice;
-      if (!value) return;
+      if (value !== "accepted" && value !== "declined") return;
       set(value);
-      panel.hidden = true;
+      if (get() !== value) return;
       if (value === "declined" && running) location.reload();
-      if (value === "accepted" && get() === "accepted") start();
+      if (value === "accepted") { start(); location.reload(); }
     });
     window.addEventListener("storage", event => {
-      if (event.key === key && event.newValue !== "accepted" && running) location.reload();
+      if (event.key === key) location.reload();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", controls);
