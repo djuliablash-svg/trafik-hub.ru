@@ -916,6 +916,14 @@
             <li><label><input type="checkbox" /> На странице есть то, что обещано в посте.</label></li>
             <li><label><input type="checkbox" /> Видно, как задать вопрос или обратиться за услугой.</label></li>
           </ul>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-yellow" id="path-quiz-show">Показать результат</button>
+          </div>
+          <div id="path-quiz-result" hidden>
+            <p id="path-quiz-title"><strong></strong></p>
+            <p id="path-quiz-advice"></p>
+            <a class="btn btn-white" id="path-quiz-telegram" hidden></a>
+          </div>
           <p class="checklist-example"><strong>Например:</strong> пост о подготовке к сложному разговору → памятка с тремя вопросами → кнопка «Написать специалисту».</p>
         </div>
       </div>
@@ -1555,5 +1563,6 @@
       }
     });
   </script>
+  <script defer src="/path-quiz.js"></script>
 </body>
 </html>
