@@ -1,0 +1,8 @@
+.th-analytics-panel{position:fixed;z-index:10000;bottom:1rem;left:1rem;right:1rem;max-width:48rem;margin:auto;padding:1rem;border:1px solid #d5deeb;border-radius:1rem;color:#172444;background:#fff;box-shadow:0 6px 26px #14294133;font:1rem/1.5 system-ui,sans-serif}
+.th-analytics-panel[hidden]{display:none}
+.th-analytics-panel p{margin:0 0 .65rem}
+.th-analytics-panel a{color:#203ca0;text-decoration:underline}
+.th-analytics-panel div{display:flex;flex-wrap:wrap;gap:.5rem}
+.th-analytics-panel button{cursor:pointer;padding:.5rem .85rem;font:inherit;border:1px solid #aeb9ca;border-radius:.55rem;color:#172444;background:#fff}
+.th-analytics-panel button:first-child{background:#ffdf53;border-color:#e4c444}
+.th-analytics-settings{display:block;margin:.75rem auto;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;font:inherit}

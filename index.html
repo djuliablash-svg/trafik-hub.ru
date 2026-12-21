@@ -868,6 +868,8 @@
       padding: 0;
     }
   </style>
+  <link rel="stylesheet" href="/metrika-consent.css">
+  <script defer src="/metrika-consent.js"></script>
 </head>
 <body>
 
@@ -1184,15 +1186,6 @@
     </div>
   </footer>
 
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об обработке cookie">
-    <div class="cookie-text">
-      На сайте используются файлы cookie и технические параметры браузера для корректной работы страниц. Подробнее — в <button type="button" class="inline-link" id="cookiePrivacyLink">Политике конфиденциальности</button>.
-    </div>
-    <div class="cookie-actions">
-      <button type="button" class="btn btn-yellow btn-sm" id="acceptCookieBtn">Согласиться</button>
-      <button type="button" class="btn btn-white btn-sm" id="declineCookieBtn">Отказаться</button>
-    </div>
-  </div>
 
   <div class="modal-backdrop" id="articleModal" aria-hidden="true">
     <div class="modal">
@@ -1220,7 +1213,7 @@
       <h4>3. Переход на сторонние сервисы и площадки оплаты</h4>
       <p>При переходе по ссылкам на внешние платформы (ВКонтакте, MAX, Telegram), гостевые чаты или страницы оплаты обработка данных осуществляется соответствующими сервисами согласно их собственным политикам конфиденциальности и пользовательским соглашениям.</p>
       <h4>4. Управление cookie</h4>
-      <p>Вы можете изменить своё решение по cookie или очистить данные браузера в настройках вашего браузера в любое время.</p>
+      <p>С вашего согласия для статистики посещений используется Яндекс Метрика. С согласия посетителя Вебвизор записывает действия на странице; поля ввода скрыты. <a href="/privacy-analytics.html">Подробнее об аналитике и настройках</a>.</p>
     `;
 
     const GUIDES = {
@@ -1524,7 +1517,6 @@
     }
 
     document.getElementById("openPrivacyBtn").addEventListener("click", openPrivacyModal);
-    document.getElementById("cookiePrivacyLink").addEventListener("click", openPrivacyModal);
 
     function closeModal() {
       modal.classList.remove("open");
@@ -1533,23 +1525,6 @@
     document.getElementById("closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     document.getElementById("modalCtaBtn").addEventListener("click", closeModal);
-
-    const cookieBanner = document.getElementById("cookieBanner");
-    const COOKIE_CHOICE_KEY = "trafik_hub_cookie_consent_v1";
-
-    if (!localStorage.getItem(COOKIE_CHOICE_KEY)) {
-      cookieBanner.classList.add("show");
-    }
-
-    document.getElementById("acceptCookieBtn").addEventListener("click", () => {
-      localStorage.setItem(COOKIE_CHOICE_KEY, "accepted");
-      cookieBanner.classList.remove("show");
-    });
-
-    document.getElementById("declineCookieBtn").addEventListener("click", () => {
-      localStorage.setItem(COOKIE_CHOICE_KEY, "declined");
-      cookieBanner.classList.remove("show");
-    });
 
     const saucerUpBtn = document.getElementById("saucerUpBtn");
     let lastScrollY = window.scrollY;
